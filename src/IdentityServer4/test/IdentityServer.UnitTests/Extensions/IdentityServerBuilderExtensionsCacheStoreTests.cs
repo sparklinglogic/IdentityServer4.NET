@@ -1,7 +1,7 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer4.Configuration;
 using IdentityServer4.Models;
 using IdentityServer4.Stores;
@@ -56,7 +56,7 @@ namespace IdentityServer.UnitTests.Extensions
 
             identityServerBuilder.AddClientStoreCache<CustomClientStore>();
 
-            services.Any(x => x.ImplementationType == typeof(CustomClientStore)).Should().BeTrue();
+            services.Any(x => x.ImplementationType == typeof(CustomClientStore)).ShouldBeTrue();
         }
 
         [Fact]
@@ -67,7 +67,7 @@ namespace IdentityServer.UnitTests.Extensions
 
             identityServerBuilder.AddResourceStoreCache<CustomResourceStore>();
 
-            services.Any(x => x.ImplementationType == typeof(CustomResourceStore)).Should().BeTrue();
+            services.Any(x => x.ImplementationType == typeof(CustomResourceStore)).ShouldBeTrue();
         }
     }
 }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer.UnitTests.Common;
 using IdentityServer4.Configuration;
 using IdentityServer4.Models;
@@ -35,7 +35,7 @@ namespace IdentityServer.UnitTests.Services.Default
 
             var result = await service.ShouldSlowDown(handle, deviceCode);
 
-            result.Should().BeFalse();
+            result.ShouldBeFalse();
 
             CheckCacheEntry(handle);
         }
@@ -50,7 +50,7 @@ namespace IdentityServer.UnitTests.Services.Default
 
             var result = await service.ShouldSlowDown(handle, deviceCode);
 
-            result.Should().BeTrue();
+            result.ShouldBeTrue();
             
             CheckCacheEntry(handle);
         }
@@ -66,7 +66,7 @@ namespace IdentityServer.UnitTests.Services.Default
 
             var result = await service.ShouldSlowDown(handle, deviceCode);
 
-            result.Should().BeFalse();
+            result.ShouldBeFalse();
 
             CheckCacheEntry(handle);
         }
@@ -84,21 +84,22 @@ namespace IdentityServer.UnitTests.Services.Default
 
             var result = await service.ShouldSlowDown(handle, deviceCode);
             
-            result.Should().BeFalse();
+            result.ShouldBeFalse();
 
-            cache.Items.TryGetValue(CacheKey + handle, out var values).Should().BeTrue();
-            values?.Item2.AbsoluteExpiration.Should().BeOnOrAfter(testDate);
+            cache.Items.TryGetValue(CacheKey + handle, out var values).ShouldBeTrue();
+            values?.Item2.AbsoluteExpiration.Value.ShouldBeGreaterThanOrEqualTo(testDate);
         }
 
         private void CheckCacheEntry(string handle)
         {
-            cache.Items.TryGetValue(CacheKey + handle, out var values).Should().BeTrue();
+            cache.Items.TryGetValue(CacheKey + handle, out var values).ShouldBeTrue();
 
             var dateTimeAsString = Encoding.UTF8.GetString(values?.Item1);
             var dateTime = DateTime.Parse(dateTimeAsString);
-            dateTime.Should().Be(testDate);
+            dateTime.ShouldBe(testDate);
 
-            values?.Item2.AbsoluteExpiration.Should().BeCloseTo(testDate.AddSeconds(deviceCode.Lifetime), TimeSpan.Zero);
+            //values?.Item2.AbsoluteExpiration.Should().BeCloseTo(testDate.AddSeconds(deviceCode.Lifetime), TimeSpan.Zero);
+            values?.Item2.AbsoluteExpiration.Value.ShouldBe(testDate.AddSeconds(deviceCode.Lifetime), TimeSpan.Zero);
         }
     }
 

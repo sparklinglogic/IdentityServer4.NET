@@ -8,7 +8,7 @@ using System.Net;
 using System.Net.Http;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using Duende.IdentityModel;
 using IdentityServer.IntegrationTests.Common;
 using IdentityServer4;
@@ -86,10 +86,10 @@ namespace IdentityServer.IntegrationTests.Pipeline
 
             var response = await _pipeline.BrowserClient.GetAsync(IdentityServerPipeline.FederatedSignOutUrl + "?sid=123");
 
-            response.StatusCode.Should().Be(HttpStatusCode.OK);
-            response.Content.Headers.ContentType.MediaType.Should().Be("text/html");
+            response.StatusCode.ShouldBe(HttpStatusCode.OK);
+            response.Content.Headers.ContentType.MediaType.ShouldBe("text/html");
             var html = await response.Content.ReadAsStringAsync();
-            html.Should().Contain("https://server/connect/endsession/callback?endSessionId=");
+            html.ShouldContain("https://server/connect/endsession/callback?endSessionId=");
         }
 
         [Fact]
@@ -107,10 +107,10 @@ namespace IdentityServer.IntegrationTests.Pipeline
 
             var response = await _pipeline.BrowserClient.PostAsync(IdentityServerPipeline.FederatedSignOutUrl, new FormUrlEncodedContent(new Dictionary<string, string> { { "sid", "123" } }));
 
-            response.StatusCode.Should().Be(HttpStatusCode.OK);
-            response.Content.Headers.ContentType.MediaType.Should().Be("text/html");
+            response.StatusCode.ShouldBe(HttpStatusCode.OK);
+            response.Content.Headers.ContentType.MediaType.ShouldBe("text/html");
             var html = await response.Content.ReadAsStringAsync();
-            html.Should().Contain("https://server/connect/endsession/callback?endSessionId=");
+            html.ShouldContain("https://server/connect/endsession/callback?endSessionId=");
         }
 
         [Fact]
@@ -120,10 +120,10 @@ namespace IdentityServer.IntegrationTests.Pipeline
 
             var response = await _pipeline.BrowserClient.GetAsync(IdentityServerPipeline.FederatedSignOutUrl + "?sid=123");
 
-            response.StatusCode.Should().Be(HttpStatusCode.OK);
-            response.Content.Headers.ContentType.Should().BeNull();
+            response.StatusCode.ShouldBe(HttpStatusCode.OK);
+            response.Content.Headers.ContentType.ShouldBeNull();
             var html = await response.Content.ReadAsStringAsync();
-            html.Should().Be(String.Empty);
+            html.ShouldBe(String.Empty);
         }
 
         [Fact]
@@ -131,10 +131,10 @@ namespace IdentityServer.IntegrationTests.Pipeline
         {
             var response = await _pipeline.BrowserClient.GetAsync(IdentityServerPipeline.FederatedSignOutUrl + "?sid=123");
 
-            response.StatusCode.Should().Be(HttpStatusCode.OK);
-            response.Content.Headers.ContentType.Should().BeNull();
+            response.StatusCode.ShouldBe(HttpStatusCode.OK);
+            response.Content.Headers.ContentType.ShouldBeNull();
             var html = await response.Content.ReadAsStringAsync();
-            html.Should().Be(String.Empty);
+            html.ShouldBe(String.Empty);
         }
 
         [Fact]
@@ -157,10 +157,10 @@ namespace IdentityServer.IntegrationTests.Pipeline
 
             var response = await _pipeline.BrowserClient.GetAsync(IdentityServerPipeline.FederatedSignOutUrl + "?sid=123");
 
-            response.StatusCode.Should().Be(HttpStatusCode.OK);
-            response.Content.Headers.ContentType.Should().BeNull();
+            response.StatusCode.ShouldBe(HttpStatusCode.OK);
+            response.Content.Headers.ContentType.ShouldBeNull();
             var html = await response.Content.ReadAsStringAsync();
-            html.Should().Be(String.Empty);
+            html.ShouldBe(String.Empty);
         }
 
         [Fact]
@@ -186,10 +186,10 @@ namespace IdentityServer.IntegrationTests.Pipeline
             _pipeline.BrowserClient.AllowAutoRedirect = false;
             var response = await _pipeline.BrowserClient.GetAsync(IdentityServerPipeline.FederatedSignOutUrl + "?sid=123");
 
-            response.StatusCode.Should().Be(HttpStatusCode.Redirect);
-            response.Content.Headers.ContentType.Should().BeNull();
+            response.StatusCode.ShouldBe(HttpStatusCode.Redirect);
+            response.Content.Headers.ContentType.ShouldBeNull();
             var html = await response.Content.ReadAsStringAsync();
-            html.Should().Be(String.Empty);
+            html.ShouldBe(String.Empty);
         }
     }
 }

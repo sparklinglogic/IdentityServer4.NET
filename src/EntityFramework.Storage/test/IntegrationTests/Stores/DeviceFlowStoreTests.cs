@@ -1,4 +1,4 @@
-using FluentAssertions;
+using Shouldly;
 using IdentityServer4.EntityFramework.DbContexts;
 using IdentityServer4.EntityFramework.Options;
 using IdentityServer4.EntityFramework.Stores;
@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
+using System.Xml;
 using Duende.IdentityModel;
 using IdentityServer4.EntityFramework.Entities;
 using Microsoft.EntityFrameworkCore.InMemory.Infrastructure.Internal;
@@ -52,9 +53,9 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
             {
                 var foundDeviceFlowCodes = context.DeviceFlowCodes.FirstOrDefault(x => x.DeviceCode == deviceCode);
 
-                foundDeviceFlowCodes.Should().NotBeNull();
-                foundDeviceFlowCodes?.DeviceCode.Should().Be(deviceCode);
-                foundDeviceFlowCodes?.UserCode.Should().Be(userCode);
+                foundDeviceFlowCodes.ShouldNotBeNull();
+                foundDeviceFlowCodes?.DeviceCode.ShouldBe(deviceCode);
+                foundDeviceFlowCodes?.UserCode.ShouldBe(userCode);
             }
         }
 
@@ -80,12 +81,13 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
             {
                 var foundDeviceFlowCodes = context.DeviceFlowCodes.FirstOrDefault(x => x.DeviceCode == deviceCode);
 
-                foundDeviceFlowCodes.Should().NotBeNull();
+                foundDeviceFlowCodes.ShouldNotBeNull();
                 var deserializedData = new PersistentGrantSerializer().Deserialize<DeviceCode>(foundDeviceFlowCodes?.Data);
 
-                deserializedData.CreationTime.Should().BeCloseTo(data.CreationTime, TimeSpan.Zero);
-                deserializedData.ClientId.Should().Be(data.ClientId);
-                deserializedData.Lifetime.Should().Be(data.Lifetime);
+                //deserializedData.CreationTime.Should().BeCloseTo(data.CreationTime, TimeSpan.Zero);
+                deserializedData.CreationTime.ShouldBe(data.CreationTime, TimeSpan.Zero);
+                deserializedData.ClientId.ShouldBe(data.ClientId);
+                deserializedData.Lifetime.ShouldBe(data.Lifetime);
             }
         }
 
@@ -188,7 +190,7 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
             var expectedDeviceCodeData = new DeviceCode
             {
                 ClientId = "device_flow",
-                RequestedScopes = new[] { "openid", "api1" },
+                RequestedScopes = new List<string> { "openid", "api1" },
                 CreationTime = new DateTime(2018, 10, 19, 16, 14, 29),
                 Lifetime = 300,
                 IsOpenId = true,
@@ -217,10 +219,14 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
                 code = await store.FindByUserCodeAsync(testUserCode);
             }
             
-            code.Should().BeEquivalentTo(expectedDeviceCodeData, 
-                assertionOptions => assertionOptions.Excluding(x=> x.Subject));
+            //code.Should().BeEquivalentTo(expectedDeviceCodeData, 
+            //    assertionOptions => assertionOptions.Excluding(x=> x.Subject));
 
-            code.Subject.Claims.FirstOrDefault(x => x.Type == JwtClaimTypes.Subject && x.Value == expectedSubject).Should().NotBeNull();
+            code.Subject.Claims.FirstOrDefault(x => x.Type == JwtClaimTypes.Subject && x.Value == expectedSubject).ShouldNotBeNull();
+
+            expectedDeviceCodeData.Subject = null;
+            code.Subject = null;
+            code.ShouldBeEquivalentTo(expectedDeviceCodeData);
         }
 
         [Theory, MemberData(nameof(TestDatabaseProviders))]
@@ -230,7 +236,7 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
             {
                 var store = new DeviceFlowStore(context, new PersistentGrantSerializer(), FakeLogger<DeviceFlowStore>.Create());
                 var code = await store.FindByUserCodeAsync($"user_{Guid.NewGuid().ToString()}");
-                code.Should().BeNull();
+                code.ShouldBeNull();
             }
         }
 
@@ -244,7 +250,7 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
             var expectedDeviceCodeData = new DeviceCode
             {
                 ClientId = "device_flow",
-                RequestedScopes = new[] { "openid", "api1" },
+                RequestedScopes = new List<string>{ "openid", "api1" },
                 CreationTime = new DateTime(2018, 10, 19, 16, 14, 29),
                 Lifetime = 300,
                 IsOpenId = true,
@@ -273,10 +279,14 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
                 code = await store.FindByDeviceCodeAsync(testDeviceCode);
             }
 
-            code.Should().BeEquivalentTo(expectedDeviceCodeData,
-                assertionOptions => assertionOptions.Excluding(x => x.Subject));
+            //code.Should().BeEquivalentTo(expectedDeviceCodeData,
+            //    assertionOptions => assertionOptions.Excluding(x => x.Subject));
 
-            code.Subject.Claims.FirstOrDefault(x => x.Type == JwtClaimTypes.Subject && x.Value == expectedSubject).Should().NotBeNull();
+            code.Subject.Claims.FirstOrDefault(x => x.Type == JwtClaimTypes.Subject && x.Value == expectedSubject).ShouldNotBeNull();
+
+            code.Subject = null;
+            expectedDeviceCodeData.Subject = null;
+            code.ShouldBeEquivalentTo(expectedDeviceCodeData);
         }
 
         [Theory, MemberData(nameof(TestDatabaseProviders))]
@@ -286,7 +296,7 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
             {
                 var store = new DeviceFlowStore(context, new PersistentGrantSerializer(), FakeLogger<DeviceFlowStore>.Create());
                 var code = await store.FindByDeviceCodeAsync($"device_{Guid.NewGuid().ToString()}");
-                code.Should().BeNull();
+                code.ShouldBeNull();
             }
         }
 
@@ -323,8 +333,8 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
             var authorizedDeviceCode = new DeviceCode
             {
                 ClientId = unauthorizedDeviceCode.ClientId,
-                RequestedScopes = unauthorizedDeviceCode.RequestedScopes,
-                AuthorizedScopes = unauthorizedDeviceCode.RequestedScopes,
+                RequestedScopes = unauthorizedDeviceCode.RequestedScopes.ToList(),
+                AuthorizedScopes = unauthorizedDeviceCode.RequestedScopes.ToList(),
                 Subject = new ClaimsPrincipal(new ClaimsIdentity(new List<Claim> { new Claim(JwtClaimTypes.Subject, expectedSubject) })),
                 IsAuthorized = true,
                 IsOpenId = true,
@@ -345,15 +355,18 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
             }
 
             // should be unchanged
-            updatedCodes.DeviceCode.Should().Be(testDeviceCode);
-            updatedCodes.ClientId.Should().Be(unauthorizedDeviceCode.ClientId);
-            updatedCodes.CreationTime.Should().Be(unauthorizedDeviceCode.CreationTime);
-            updatedCodes.Expiration.Should().Be(unauthorizedDeviceCode.CreationTime.AddSeconds(authorizedDeviceCode.Lifetime));
+            updatedCodes.DeviceCode.ShouldBe(testDeviceCode);
+            updatedCodes.ClientId.ShouldBe(unauthorizedDeviceCode.ClientId);
+            updatedCodes.CreationTime.ShouldBe(unauthorizedDeviceCode.CreationTime);
+            updatedCodes.Expiration.ShouldBe(unauthorizedDeviceCode.CreationTime.AddSeconds(authorizedDeviceCode.Lifetime));
 
             // should be changed
             var parsedCode = serializer.Deserialize<DeviceCode>(updatedCodes.Data);
-            parsedCode.Should().BeEquivalentTo(authorizedDeviceCode, assertionOptions => assertionOptions.Excluding(x => x.Subject));
-            parsedCode.Subject.Claims.FirstOrDefault(x => x.Type == JwtClaimTypes.Subject && x.Value == expectedSubject).Should().NotBeNull();
+            //parsedCode.Should().BeEquivalentTo(authorizedDeviceCode, assertionOptions => assertionOptions.Excluding(x => x.Subject));
+            parsedCode.Subject.Claims.FirstOrDefault(x => x.Type == JwtClaimTypes.Subject && x.Value == expectedSubject).ShouldNotBeNull();
+            parsedCode.Subject = null;
+            authorizedDeviceCode.Subject = null;
+            parsedCode.ShouldBeEquivalentTo(authorizedDeviceCode);
         }
 
         [Theory, MemberData(nameof(TestDatabaseProviders))]
@@ -393,7 +406,7 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
             
             using (var context = new PersistedGrantDbContext(options, StoreOptions))
             {
-                context.DeviceFlowCodes.FirstOrDefault(x => x.UserCode == testUserCode).Should().BeNull();
+                context.DeviceFlowCodes.FirstOrDefault(x => x.UserCode == testUserCode).ShouldBeNull();
             }
         }
         [Theory, MemberData(nameof(TestDatabaseProviders))]

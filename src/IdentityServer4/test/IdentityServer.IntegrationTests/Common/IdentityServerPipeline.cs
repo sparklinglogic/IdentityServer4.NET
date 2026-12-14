@@ -10,7 +10,7 @@ using System.Net.Http;
 using System.Security.Claims;
 using System.Threading;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using Duende.IdentityModel.Client;
 using IdentityServer4;
 using IdentityServer4.Configuration;
@@ -390,7 +390,7 @@ namespace IdentityServer.IntegrationTests.Common
 
             var url = CreateAuthorizeUrl(clientId, responseType, scope, redirectUri, state, nonce, loginHint, acrValues, responseMode, codeChallenge, codeChallengeMethod, extra);
             var result = await BrowserClient.GetAsync(url);
-            result.StatusCode.Should().Be(HttpStatusCode.Found);
+            result.StatusCode.ShouldBe(HttpStatusCode.Found);
 
             BrowserClient.AllowAutoRedirect = old;
 

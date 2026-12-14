@@ -5,7 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer.UnitTests.Common;
 using IdentityServer4;
 using IdentityServer4.Configuration;
@@ -56,8 +56,8 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
 
             var result = await _subject.ProcessInteractionAsync(request);
 
-            result.IsError.Should().BeTrue();
-            result.IsLogin.Should().BeFalse();
+            result.IsError.ShouldBeTrue();
+            result.IsLogin.ShouldBeFalse();
         }
 
         [Fact]
@@ -83,8 +83,8 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
 
             var result = await _subject.ProcessInteractionAsync(request);
 
-            result.IsError.Should().BeTrue();
-            result.IsLogin.Should().BeFalse();
+            result.IsError.ShouldBeTrue();
+            result.IsLogin.ShouldBeFalse();
         }
 
         [Fact]
@@ -106,8 +106,8 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
 
             var result = await _subject.ProcessInteractionAsync(request);
 
-            result.IsError.Should().BeTrue();
-            result.IsLogin.Should().BeFalse();
+            result.IsError.ShouldBeTrue();
+            result.IsLogin.ShouldBeFalse();
         }
 
         [Fact]
@@ -130,8 +130,8 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
 
             var result = await _subject.ProcessInteractionAsync(request);
 
-            result.IsError.Should().BeTrue();
-            result.IsLogin.Should().BeFalse();
+            result.IsError.ShouldBeTrue();
+            result.IsLogin.ShouldBeFalse();
         }
 
         [Fact]
@@ -153,8 +153,8 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
 
             var result = await _subject.ProcessInteractionAsync(request);
 
-            result.IsError.Should().BeTrue();
-            result.IsLogin.Should().BeFalse();
+            result.IsError.ShouldBeTrue();
+            result.IsLogin.ShouldBeFalse();
         }
     }
 }

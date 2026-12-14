@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using Duende.IdentityModel;
 using IdentityServer.UnitTests.Validation.Setup;
 using IdentityServer4;
@@ -37,8 +37,8 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
 
             var result = await validator.ValidateRequestAsync(parameters, client.ToValidationResult());
 
-            result.IsError.Should().BeFalse();
-            result.ValidatedRequest.UserName.Should().Be("bob_no_password");
+            result.IsError.ShouldBeFalse();
+            result.ValidatedRequest.UserName.ShouldBe("bob_no_password");
         }
         
         [Fact]
@@ -73,7 +73,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
 
             var result = await validator.ValidateRequestAsync(parameters, client.ToValidationResult());
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -109,7 +109,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
 
             var result = await validator.ValidateRequestAsync(parameters, client.ToValidationResult());
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -126,7 +126,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
 
             var result = await validator.ValidateRequestAsync(parameters, client.ToValidationResult());
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -143,7 +143,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
 
             var result = await validator.ValidateRequestAsync(parameters, client.ToValidationResult());
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -160,7 +160,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
 
             var result = await validator.ValidateRequestAsync(parameters, client.ToValidationResult());
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -177,7 +177,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
 
             var result = await validator.ValidateRequestAsync(parameters, client.ToValidationResult());
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -196,7 +196,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
 
             var result = await validator.ValidateRequestAsync(parameters, client.ToValidationResult());
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -215,7 +215,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
 
             var result = await validator.ValidateRequestAsync(parameters, client.ToValidationResult());
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -234,7 +234,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
 
             var result = await validator.ValidateRequestAsync(parameters, client.ToValidationResult());
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -251,7 +251,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
 
             var result = await validator.ValidateRequestAsync(parameters, client.ToValidationResult());
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -285,7 +285,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
 
             var result = await validator.ValidateRequestAsync(parameters, client.ToValidationResult());
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -320,7 +320,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
 
             var result = await validator.ValidateRequestAsync(parameters, client.ToValidationResult());
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
         
         [Fact]
@@ -349,7 +349,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
             };
 
             var result = await validator.ValidateRequestAsync(parameters, client.ToValidationResult());
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
     }
 }

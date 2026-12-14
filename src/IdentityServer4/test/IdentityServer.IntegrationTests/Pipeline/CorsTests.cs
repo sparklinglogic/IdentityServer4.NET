@@ -7,7 +7,7 @@ using System.Net;
 using System.Net.Http;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer.IntegrationTests.Common;
 using IdentityServer4.Models;
 using IdentityServer4.Services;
@@ -95,8 +95,8 @@ namespace IdentityServer.IntegrationTests.Pipeline
             var message = new HttpRequestMessage(HttpMethod.Options, url);
             var response = await _pipeline.BackChannelClient.SendAsync(message);
 
-            response.StatusCode.Should().Be(HttpStatusCode.NoContent);
-            response.Headers.Contains("Access-Control-Allow-Origin").Should().BeTrue();
+            response.StatusCode.ShouldBe(HttpStatusCode.NoContent);
+            response.Headers.Contains("Access-Control-Allow-Origin").ShouldBeTrue();
         }
 
         [Theory]
@@ -115,7 +115,7 @@ namespace IdentityServer.IntegrationTests.Pipeline
             var message = new HttpRequestMessage(HttpMethod.Options, url);
             var response = await _pipeline.BackChannelClient.SendAsync(message);
 
-            response.Headers.Contains("Access-Control-Allow-Origin").Should().BeFalse();
+            response.Headers.Contains("Access-Control-Allow-Origin").ShouldBeFalse();
         }
 
         [Fact]
@@ -135,7 +135,7 @@ namespace IdentityServer.IntegrationTests.Pipeline
             var message = new HttpRequestMessage(HttpMethod.Options, IdentityServerPipeline.DiscoveryEndpoint);
             var response = await _pipeline.BackChannelClient.SendAsync(message);
 
-            policy.WasCalled.Should().BeTrue();
+            policy.WasCalled.ShouldBeTrue();
         }
     }
 

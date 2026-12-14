@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer4.Models;
 using IdentityServer4.Stores;
 using Xunit;
@@ -25,7 +25,9 @@ namespace IdentityServer.UnitTests.Extensions
             };
 
             Func<Task> a = () => store.GetAllEnabledResourcesAsync();
-            await a.Should().ThrowAsync<Exception>().Where(exception => exception.Message.Contains("duplicate", StringComparison.OrdinalIgnoreCase) && exception.Message.Contains("identity scopes", StringComparison.OrdinalIgnoreCase));
+            //await a.Should().ThrowAsync<Exception>().Where(exception => exception.Message.Contains("duplicate", StringComparison.OrdinalIgnoreCase) && exception.Message.Contains("identity scopes", StringComparison.OrdinalIgnoreCase));
+            var ex = await a.ShouldThrowAsync<Exception>();
+            ex.ShouldSatisfyAllConditions(exception => exception.Message.ShouldContain("duplicate", Case.Insensitive), (exception) => exception.Message.ShouldContain("identity scopes", Case.Insensitive));
         }
 
         [Fact]
@@ -50,7 +52,9 @@ namespace IdentityServer.UnitTests.Extensions
             };
 
             Func<Task> a = () => store.GetAllEnabledResourcesAsync();
-            await a.Should().ThrowAsync<Exception>().Where(e => e.Message.Contains("duplicate", StringComparison.OrdinalIgnoreCase) && e.Message.Contains("api resources", StringComparison.OrdinalIgnoreCase));
+            //await a.Should().ThrowAsync<Exception>().Where(e => e.Message.Contains("duplicate", StringComparison.OrdinalIgnoreCase) && e.Message.Contains("api resources", StringComparison.OrdinalIgnoreCase));
+            var ex = await a.ShouldThrowAsync<Exception>();
+            ex.ShouldSatisfyAllConditions(exception => exception.Message.ShouldContain("duplicate", Case.Insensitive), (exception) => exception.Message.ShouldContain("api resources", Case.Insensitive));
         }
 
         [Fact]
@@ -75,7 +79,9 @@ namespace IdentityServer.UnitTests.Extensions
             };
 
             Func<Task> a = () => store.FindResourcesByScopeAsync(new string[] { "A" });
-            await a.Should().ThrowAsync<Exception>().Where(exception => exception.Message.Contains("duplicate", StringComparison.OrdinalIgnoreCase) && exception.Message.Contains("identity scopes", StringComparison.OrdinalIgnoreCase));
+            //await a.Should().ThrowAsync<Exception>().Where(exception => exception.Message.Contains("duplicate", StringComparison.OrdinalIgnoreCase) && exception.Message.Contains("identity scopes", StringComparison.OrdinalIgnoreCase));
+            var ex = await a.ShouldThrowAsync<Exception>();
+            ex.ShouldSatisfyAllConditions(exception => exception.Message.ShouldContain("duplicate", Case.Insensitive), (exception) => exception.Message.ShouldContain("identity scopes", Case.Insensitive));
         }
 
         [Fact]
@@ -106,10 +112,10 @@ namespace IdentityServer.UnitTests.Extensions
             };
 
             var result = await store.FindResourcesByScopeAsync(new string[] { "a" });
-            result.ApiResources.Count.Should().Be(2);
-            result.ApiScopes.Count.Should().Be(1);
-            result.ApiResources.Select(x => x.Name).Should().BeEquivalentTo(new[] { "api1", "api2" });
-            result.ApiScopes.Select(x => x.Name).Should().BeEquivalentTo(new[] { "a" });
+            result.ApiResources.Count.ShouldBe(2);
+            result.ApiScopes.Count.ShouldBe(1);
+            result.ApiResources.Select(x => x.Name).ToArray().ShouldBeEquivalentTo(new[] { "api1", "api2" });
+            result.ApiScopes.Select(x => x.Name).ToArray().ShouldBeEquivalentTo(new[] { "a" });
         }
 
         [Fact]
@@ -139,7 +145,7 @@ namespace IdentityServer.UnitTests.Extensions
             };
 
             var result = await store.FindResourcesByScopeAsync(new string[] { "a" });
-            result.ApiResources.Count.Should().Be(1);
+            result.ApiResources.Count.ShouldBe(1);
         }
 
         public class MockResourceStore : IResourceStore

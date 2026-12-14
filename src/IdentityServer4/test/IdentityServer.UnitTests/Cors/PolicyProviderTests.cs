@@ -4,7 +4,7 @@
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer.UnitTests.Common;
 using IdentityServer4.Configuration;
 using IdentityServer4.Configuration.DependencyInjection;
@@ -80,8 +80,8 @@ namespace IdentityServer.UnitTests.Cors
 
             var response = await _subject.GetPolicyAsync(ctx, _options.Cors.CorsPolicyName);
 
-            _mockPolicy.WasCalled.Should().BeTrue();
-            _mockInner.WasCalled.Should().BeFalse();
+            _mockPolicy.WasCalled.ShouldBeTrue();
+            _mockInner.WasCalled.ShouldBeFalse();
         }
 
         [Theory]
@@ -108,8 +108,8 @@ namespace IdentityServer.UnitTests.Cors
 
             var response = await _subject.GetPolicyAsync(ctx, _options.Cors.CorsPolicyName);
 
-            _mockPolicy.WasCalled.Should().BeFalse();
-            _mockInner.WasCalled.Should().BeFalse();
+            _mockPolicy.WasCalled.ShouldBeFalse();
+            _mockInner.WasCalled.ShouldBeFalse();
         }
 
         [Fact]
@@ -131,8 +131,8 @@ namespace IdentityServer.UnitTests.Cors
 
             var response = await _subject.GetPolicyAsync(ctx, "wrong_name");
 
-            _mockPolicy.WasCalled.Should().BeFalse();
-            _mockInner.WasCalled.Should().BeTrue();
+            _mockPolicy.WasCalled.ShouldBeFalse();
+            _mockInner.WasCalled.ShouldBeTrue();
         }
 
         [Fact]
@@ -152,8 +152,8 @@ namespace IdentityServer.UnitTests.Cors
 
             var response = await _subject.GetPolicyAsync(ctx, _options.Cors.CorsPolicyName);
 
-            _mockPolicy.WasCalled.Should().BeFalse();
-            _mockInner.WasCalled.Should().BeFalse();
+            _mockPolicy.WasCalled.ShouldBeFalse();
+            _mockInner.WasCalled.ShouldBeFalse();
         }
 
         [Theory]
@@ -175,8 +175,8 @@ namespace IdentityServer.UnitTests.Cors
 
             var response = await _subject.GetPolicyAsync(ctx, _options.Cors.CorsPolicyName);
 
-            _mockPolicy.WasCalled.Should().BeTrue();
-            _mockInner.WasCalled.Should().BeFalse();
+            _mockPolicy.WasCalled.ShouldBeTrue();
+            _mockInner.WasCalled.ShouldBeFalse();
         }
     }
 }

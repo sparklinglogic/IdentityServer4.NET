@@ -11,7 +11,7 @@ using System.Net;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using Duende.IdentityModel;
 using Duende.IdentityModel.Client;
 using IdentityServer.IntegrationTests.Clients.Setup;
@@ -74,34 +74,34 @@ namespace IdentityServer.IntegrationTests.Clients
                 }
             });
 
-            response.IsError.Should().BeFalse();
-            response.HttpStatusCode.Should().Be(HttpStatusCode.OK);
-            response.ExpiresIn.Should().Be(3600);
-            response.TokenType.Should().Be("Bearer");
-            response.IdentityToken.Should().BeNull();
-            response.RefreshToken.Should().BeNull();
+            response.IsError.ShouldBeFalse();
+            response.HttpStatusCode.ShouldBe(HttpStatusCode.OK);
+            response.ExpiresIn.ShouldBe(3600);
+            response.TokenType.ShouldBe("Bearer");
+            response.IdentityToken.ShouldBeNull();
+            response.RefreshToken.ShouldBeNull();
 
             var payload = GetPayload(response);
 
             var unixNow = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             var exp = Int64.Parse(payload["exp"].ToString());
-            exp.Should().BeLessThan(unixNow + 3605);
-            exp.Should().BeGreaterThan(unixNow + 3595);
+            exp.ShouldBeLessThan(unixNow + 3605);
+            exp.ShouldBeGreaterThan(unixNow + 3595);
 
-            payload.Count().Should().Be(12);
-            payload.Should().Contain("iss", "https://idsvr4");
-            payload.Should().Contain("client_id", "client.custom");
-            payload.Should().Contain("sub", "818727");
-            payload.Should().Contain("idp", "local");
+            payload.Count().ShouldBe(12);
+            payload.ShouldContainKeyAndValue("iss", "https://idsvr4");
+            payload.ShouldContainKeyAndValue("client_id", "client.custom");
+            payload.ShouldContainKeyAndValue("sub", "818727");
+            payload.ShouldContainKeyAndValue("idp", "local");
 
-            payload["aud"].Should().Be("api");
+            payload["aud"].ShouldBe("api");
 
             var scopes = payload["scope"] as JArray;
-            scopes.First().ToString().Should().Be("api1");
+            scopes.First().ToString().ShouldBe("api1");
 
             var amr = payload["amr"] as JArray;
-            amr.Count().Should().Be(1);
-            amr.First().ToString().Should().Be("custom");
+            amr.Count().ShouldBe(1);
+            amr.First().ToString().ShouldBe("custom");
         }
 
         [Fact]
@@ -123,35 +123,35 @@ namespace IdentityServer.IntegrationTests.Clients
                 }
             });
 
-            response.IsError.Should().BeFalse();
-            response.HttpStatusCode.Should().Be(HttpStatusCode.OK);
-            response.ExpiresIn.Should().Be(3600);
-            response.TokenType.Should().Be("Bearer");
-            response.IdentityToken.Should().BeNull();
-            response.RefreshToken.Should().BeNull();
+            response.IsError.ShouldBeFalse();
+            response.HttpStatusCode.ShouldBe(HttpStatusCode.OK);
+            response.ExpiresIn.ShouldBe(3600);
+            response.TokenType.ShouldBe("Bearer");
+            response.IdentityToken.ShouldBeNull();
+            response.RefreshToken.ShouldBeNull();
 
             var payload = GetPayload(response);
 
             var unixNow = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             var exp = Int64.Parse(payload["exp"].ToString());
-            exp.Should().BeLessThan(unixNow + 3605);
-            exp.Should().BeGreaterThan(unixNow + 3595);
+            exp.ShouldBeLessThan(unixNow + 3605);
+            exp.ShouldBeGreaterThan(unixNow + 3595);
 
-            payload.Count().Should().Be(13);
-            payload.Should().Contain("iss", "https://idsvr4");
-            payload.Should().Contain("client_id", "client.custom");
-            payload.Should().Contain("sub", "818727");
-            payload.Should().Contain("idp", "local");
-            payload.Should().Contain("extra_claim", "extra_value");
+            payload.Count().ShouldBe(13);
+            payload.ShouldContainKeyAndValue("iss", "https://idsvr4");
+            payload.ShouldContainKeyAndValue("client_id", "client.custom");
+            payload.ShouldContainKeyAndValue("sub", "818727");
+            payload.ShouldContainKeyAndValue("idp", "local");
+            payload.ShouldContainKeyAndValue("extra_claim", "extra_value");
 
-            payload["aud"].Should().Be("api");
+            payload["aud"].ShouldBe("api");
 
             var scopes = payload["scope"] as JArray;
-            scopes.First().ToString().Should().Be("api1");
+            scopes.First().ToString().ShouldBe("api1");
 
             var amr = payload["amr"] as JArray;
-            amr.Count().Should().Be(1);
-            amr.First().ToString().Should().Be("custom");
+            amr.Count().ShouldBe(1);
+            amr.First().ToString().ShouldBe("custom");
         }
 
         [Fact]
@@ -173,12 +173,12 @@ namespace IdentityServer.IntegrationTests.Clients
                 }
             });
 
-            response.IsError.Should().BeFalse();
-            response.HttpStatusCode.Should().Be(HttpStatusCode.OK);
-            response.ExpiresIn.Should().Be(3600);
-            response.TokenType.Should().Be("Bearer");
-            response.IdentityToken.Should().BeNull();
-            response.RefreshToken.Should().NotBeNull();
+            response.IsError.ShouldBeFalse();
+            response.HttpStatusCode.ShouldBe(HttpStatusCode.OK);
+            response.ExpiresIn.ShouldBe(3600);
+            response.TokenType.ShouldBe("Bearer");
+            response.IdentityToken.ShouldBeNull();
+            response.RefreshToken.ShouldNotBeNull();
 
             var refreshResponse = await _client.RequestRefreshTokenAsync(new RefreshTokenRequest
             {
@@ -190,35 +190,35 @@ namespace IdentityServer.IntegrationTests.Clients
                 RefreshToken = response.RefreshToken
             });
 
-            refreshResponse.IsError.Should().BeFalse();
-            refreshResponse.HttpStatusCode.Should().Be(HttpStatusCode.OK);
-            refreshResponse.ExpiresIn.Should().Be(3600);
-            refreshResponse.TokenType.Should().Be("Bearer");
-            refreshResponse.IdentityToken.Should().BeNull();
-            refreshResponse.RefreshToken.Should().NotBeNull();
+            refreshResponse.IsError.ShouldBeFalse();
+            refreshResponse.HttpStatusCode.ShouldBe(HttpStatusCode.OK);
+            refreshResponse.ExpiresIn.ShouldBe(3600);
+            refreshResponse.TokenType.ShouldBe("Bearer");
+            refreshResponse.IdentityToken.ShouldBeNull();
+            refreshResponse.RefreshToken.ShouldNotBeNull();
 
             var payload = GetPayload(refreshResponse);
 
             var unixNow = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             var exp = Int64.Parse(payload["exp"].ToString());
-            exp.Should().BeLessThan(unixNow + 3605);
-            exp.Should().BeGreaterThan(unixNow + 3595);
+            exp.ShouldBeLessThan(unixNow + 3605);
+            exp.ShouldBeGreaterThan(unixNow + 3595);
 
-            payload.Count().Should().Be(13);
-            payload.Should().Contain("iss", "https://idsvr4");
-            payload.Should().Contain("client_id", "client.custom");
-            payload.Should().Contain("sub", "818727");
-            payload.Should().Contain("idp", "local");
-            payload.Should().Contain("extra_claim", "extra_value");
+            payload.Count().ShouldBe(13);
+            payload.ShouldContainKeyAndValue("iss", "https://idsvr4");
+            payload.ShouldContainKeyAndValue("client_id", "client.custom");
+            payload.ShouldContainKeyAndValue("sub", "818727");
+            payload.ShouldContainKeyAndValue("idp", "local");
+            payload.ShouldContainKeyAndValue("extra_claim", "extra_value");
 
-            payload["aud"].Should().Be("api");
+            payload["aud"].ShouldBe("api");
 
             var scopes = payload["scope"] as JArray;
-            scopes.First().ToString().Should().Be("api1");
+            scopes.First().ToString().ShouldBe("api1");
 
             var amr = payload["amr"] as JArray;
-            amr.Count().Should().Be(1);
-            amr.First().ToString().Should().Be("custom");
+            amr.Count().ShouldBe(1);
+            amr.First().ToString().ShouldBe("custom");
         }
 
         [Fact]
@@ -239,23 +239,23 @@ namespace IdentityServer.IntegrationTests.Clients
                 }
             });
 
-            response.IsError.Should().BeFalse();
-            response.HttpStatusCode.Should().Be(HttpStatusCode.OK);
-            response.ExpiresIn.Should().Be(3600);
-            response.TokenType.Should().Be("Bearer");
-            response.IdentityToken.Should().BeNull();
-            response.RefreshToken.Should().BeNull();
+            response.IsError.ShouldBeFalse();
+            response.HttpStatusCode.ShouldBe(HttpStatusCode.OK);
+            response.ExpiresIn.ShouldBe(3600);
+            response.TokenType.ShouldBe("Bearer");
+            response.IdentityToken.ShouldBeNull();
+            response.RefreshToken.ShouldBeNull();
 
             var payload = GetPayload(response);
 
-            payload.Count().Should().Be(8);
-            payload.Should().Contain("iss", "https://idsvr4");
-            payload.Should().Contain("client_id", "client.custom");
+            payload.Count().ShouldBe(8);
+            payload.ShouldContainKeyAndValue("iss", "https://idsvr4");
+            payload.ShouldContainKeyAndValue("client_id", "client.custom");
 
-            payload["aud"].Should().Be("api");
+            payload["aud"].ShouldBe("api");
 
             var scopes = payload["scope"] as JArray;
-            scopes.First().ToString().Should().Be("api1");
+            scopes.First().ToString().ShouldBe("api1");
         }
 
         [Fact]
@@ -275,32 +275,32 @@ namespace IdentityServer.IntegrationTests.Clients
                 }
             });
 
-            response.IsError.Should().BeFalse();
-            response.HttpStatusCode.Should().Be(HttpStatusCode.OK);
-            response.ExpiresIn.Should().Be(3600);
-            response.TokenType.Should().Be("Bearer");
-            response.IdentityToken.Should().BeNull();
-            response.RefreshToken.Should().NotBeNull();
+            response.IsError.ShouldBeFalse();
+            response.HttpStatusCode.ShouldBe(HttpStatusCode.OK);
+            response.ExpiresIn.ShouldBe(3600);
+            response.TokenType.ShouldBe("Bearer");
+            response.IdentityToken.ShouldBeNull();
+            response.RefreshToken.ShouldNotBeNull();
 
             var payload = GetPayload(response);
 
-            payload.Count().Should().Be(12);
-            payload.Should().Contain("iss", "https://idsvr4");
-            payload.Should().Contain("client_id", "client.custom");
-            payload.Should().Contain("sub", "818727");
-            payload.Should().Contain("idp", "local");
+            payload.Count().ShouldBe(12);
+            payload.ShouldContainKeyAndValue("iss", "https://idsvr4");
+            payload.ShouldContainKeyAndValue("client_id", "client.custom");
+            payload.ShouldContainKeyAndValue("sub", "818727");
+            payload.ShouldContainKeyAndValue("idp", "local");
 
-            payload["aud"].Should().Be("api");
+            payload["aud"].ShouldBe("api");
 
             var amr = payload["amr"] as JArray;
-            amr.Count().Should().Be(1);
-            amr.First().ToString().Should().Be("custom");
+            amr.Count().ShouldBe(1);
+            amr.First().ToString().ShouldBe("custom");
 
             var scopes = payload["scope"] as JArray;
-            scopes.Count().Should().Be(3);
-            scopes.First().ToString().Should().Be("api1");
-            scopes.Skip(1).First().ToString().Should().Be("api2");
-            scopes.Skip(2).First().ToString().Should().Be("offline_access");
+            scopes.Count().ShouldBe(3);
+            scopes.First().ToString().ShouldBe("api1");
+            scopes.Skip(1).First().ToString().ShouldBe("api2");
+            scopes.Skip(2).First().ToString().ShouldBe("offline_access");
         }
 
         [Fact]
@@ -320,10 +320,10 @@ namespace IdentityServer.IntegrationTests.Clients
                 }
             });
 
-            response.IsError.Should().Be(true);
-            response.ErrorType.Should().Be(ResponseErrorType.Protocol);
-            response.Error.Should().Be(OidcConstants.TokenErrors.InvalidGrant);
-            response.ErrorDescription.Should().Be("invalid_custom_credential");
+            response.IsError.ShouldBe(true);
+            response.ErrorType.ShouldBe(ResponseErrorType.Protocol);
+            response.Error.ShouldBe(OidcConstants.TokenErrors.InvalidGrant);
+            response.ErrorDescription.ShouldBe("invalid_custom_credential");
         }
 
         [Fact]
@@ -344,10 +344,10 @@ namespace IdentityServer.IntegrationTests.Clients
                 }
             });
 
-            response.IsError.Should().Be(true);
-            response.ErrorType.Should().Be(ResponseErrorType.Protocol);
-            response.HttpStatusCode.Should().Be(HttpStatusCode.BadRequest);
-            response.Error.Should().Be("unsupported_grant_type");
+            response.IsError.ShouldBe(true);
+            response.ErrorType.ShouldBe(ResponseErrorType.Protocol);
+            response.HttpStatusCode.ShouldBe(HttpStatusCode.BadRequest);
+            response.Error.ShouldBe("unsupported_grant_type");
         }
 
         [Fact]
@@ -368,10 +368,10 @@ namespace IdentityServer.IntegrationTests.Clients
                 }
             });
 
-            response.IsError.Should().Be(true);
-            response.ErrorType.Should().Be(ResponseErrorType.Protocol);
-            response.HttpStatusCode.Should().Be(HttpStatusCode.BadRequest);
-            response.Error.Should().Be("unsupported_grant_type");
+            response.IsError.ShouldBe(true);
+            response.ErrorType.ShouldBe(ResponseErrorType.Protocol);
+            response.HttpStatusCode.ShouldBe(HttpStatusCode.BadRequest);
+            response.Error.ShouldBe("unsupported_grant_type");
         }
 
         [Fact(Skip = "needs improvement")]
@@ -394,34 +394,34 @@ namespace IdentityServer.IntegrationTests.Clients
                 }
             });
 
-            response.IsError.Should().BeFalse();
-            response.HttpStatusCode.Should().Be(HttpStatusCode.OK);
-            response.ExpiresIn.Should().Be(5000);
-            response.TokenType.Should().Be("Bearer");
-            response.IdentityToken.Should().BeNull();
-            response.RefreshToken.Should().BeNull();
+            response.IsError.ShouldBeFalse();
+            response.HttpStatusCode.ShouldBe(HttpStatusCode.OK);
+            response.ExpiresIn.ShouldBe(5000);
+            response.TokenType.ShouldBe("Bearer");
+            response.IdentityToken.ShouldBeNull();
+            response.RefreshToken.ShouldBeNull();
 
             var payload = GetPayload(response);
 
             var unixNow = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             var exp = Int64.Parse(payload["exp"].ToString());
-            exp.Should().BeLessThan(unixNow + 5005);
-            exp.Should().BeGreaterThan(unixNow + 4995);
+            exp.ShouldBeLessThan(unixNow + 5005);
+            exp.ShouldBeGreaterThan(unixNow + 4995);
 
-            payload.Count().Should().Be(10);
-            payload.Should().Contain("iss", "https://idsvr4");
-            payload.Should().Contain("client_id", "client.dynamic");
-            payload.Should().Contain("sub", "818727");
-            payload.Should().Contain("idp", "local");
+            payload.Count().ShouldBe(10);
+            payload.ShouldContainKeyAndValue("iss", "https://idsvr4");
+            payload.ShouldContainKeyAndValue("client_id", "client.dynamic");
+            payload.ShouldContainKeyAndValue("sub", "818727");
+            payload.ShouldContainKeyAndValue("idp", "local");
 
-            payload["aud"].Should().Be("api");
+            payload["aud"].ShouldBe("api");
 
             var scopes = payload["scope"] as JArray;
-            scopes.First().ToString().Should().Be("api1");
+            scopes.First().ToString().ShouldBe("api1");
 
             var amr = payload["amr"] as JArray;
-            amr.Count().Should().Be(1);
-            amr.First().ToString().Should().Be("delegation");
+            amr.Count().ShouldBe(1);
+            amr.First().ToString().ShouldBe("delegation");
         }
 
         [Fact]
@@ -444,14 +444,14 @@ namespace IdentityServer.IntegrationTests.Clients
                 }
             });
 
-            response.IsError.Should().BeFalse();
-            response.HttpStatusCode.Should().Be(HttpStatusCode.OK);
-            response.ExpiresIn.Should().Be(3600);
-            response.TokenType.Should().Be("Bearer");
-            response.IdentityToken.Should().BeNull();
-            response.RefreshToken.Should().BeNull();
+            response.IsError.ShouldBeFalse();
+            response.HttpStatusCode.ShouldBe(HttpStatusCode.OK);
+            response.ExpiresIn.ShouldBe(3600);
+            response.TokenType.ShouldBe("Bearer");
+            response.IdentityToken.ShouldBeNull();
+            response.RefreshToken.ShouldBeNull();
 
-            response.AccessToken.Should().Contain(".");
+            response.AccessToken.ShouldContain(".");
         }
 
         [Fact]
@@ -475,17 +475,17 @@ namespace IdentityServer.IntegrationTests.Clients
                 }
             });
 
-            response.IsError.Should().BeFalse();
-            response.HttpStatusCode.Should().Be(HttpStatusCode.OK);
-            response.ExpiresIn.Should().Be(3600);
-            response.TokenType.Should().Be("Bearer");
-            response.IdentityToken.Should().BeNull();
-            response.RefreshToken.Should().BeNull();
+            response.IsError.ShouldBeFalse();
+            response.HttpStatusCode.ShouldBe(HttpStatusCode.OK);
+            response.ExpiresIn.ShouldBe(3600);
+            response.TokenType.ShouldBe("Bearer");
+            response.IdentityToken.ShouldBeNull();
+            response.RefreshToken.ShouldBeNull();
 
-            response.AccessToken.Should().Contain(".");
+            response.AccessToken.ShouldContain(".");
 
             var jwt = new JwtSecurityToken(response.AccessToken);
-            jwt.Payload["client_id"].Should().Be("impersonated_client_id");
+            jwt.Payload["client_id"].ShouldBe("impersonated_client_id");
         }
 
         [Fact]
@@ -508,14 +508,14 @@ namespace IdentityServer.IntegrationTests.Clients
                 }
             });
 
-            response.IsError.Should().BeFalse();
-            response.HttpStatusCode.Should().Be(HttpStatusCode.OK);
-            response.ExpiresIn.Should().Be(3600);
-            response.TokenType.Should().Be("Bearer");
-            response.IdentityToken.Should().BeNull();
-            response.RefreshToken.Should().BeNull();
+            response.IsError.ShouldBeFalse();
+            response.HttpStatusCode.ShouldBe(HttpStatusCode.OK);
+            response.ExpiresIn.ShouldBe(3600);
+            response.TokenType.ShouldBe("Bearer");
+            response.IdentityToken.ShouldBeNull();
+            response.RefreshToken.ShouldBeNull();
 
-            response.AccessToken.Should().NotContain(".");
+            response.AccessToken.ShouldNotContain(".");
         }
 
         [Fact]
@@ -538,31 +538,31 @@ namespace IdentityServer.IntegrationTests.Clients
                 }
             });
 
-            response.IsError.Should().BeFalse();
-            response.HttpStatusCode.Should().Be(HttpStatusCode.OK);
-            response.ExpiresIn.Should().Be(3600);
-            response.TokenType.Should().Be("Bearer");
-            response.IdentityToken.Should().BeNull();
-            response.RefreshToken.Should().BeNull();
+            response.IsError.ShouldBeFalse();
+            response.HttpStatusCode.ShouldBe(HttpStatusCode.OK);
+            response.ExpiresIn.ShouldBe(3600);
+            response.TokenType.ShouldBe("Bearer");
+            response.IdentityToken.ShouldBeNull();
+            response.RefreshToken.ShouldBeNull();
 
             var payload = GetPayload(response);
 
-            payload.Count().Should().Be(13);
-            payload.Should().Contain("iss", "https://idsvr4");
-            payload.Should().Contain("client_id", "client.dynamic");
-            payload.Should().Contain("sub", "818727");
-            payload.Should().Contain("idp", "local");
+            payload.Count().ShouldBe(13);
+            payload.ShouldContainKeyAndValue("iss", "https://idsvr4");
+            payload.ShouldContainKeyAndValue("client_id", "client.dynamic");
+            payload.ShouldContainKeyAndValue("sub", "818727");
+            payload.ShouldContainKeyAndValue("idp", "local");
 
-            payload.Should().Contain("client_extra", "extra_claim");
+            payload.ShouldContainKeyAndValue("client_extra", "extra_claim");
 
-            payload["aud"].Should().Be("api");
+            payload["aud"].ShouldBe("api");
 
             var scopes = payload["scope"] as JArray;
-            scopes.First().ToString().Should().Be("api1");
+            scopes.First().ToString().ShouldBe("api1");
 
             var amr = payload["amr"] as JArray;
-            amr.Count().Should().Be(1);
-            amr.First().ToString().Should().Be("delegation");
+            amr.Count().ShouldBe(1);
+            amr.First().ToString().ShouldBe("delegation");
         }
 
         [Fact]
@@ -584,24 +584,24 @@ namespace IdentityServer.IntegrationTests.Clients
                 }
             });
 
-            response.IsError.Should().BeFalse();
-            response.HttpStatusCode.Should().Be(HttpStatusCode.OK);
-            response.ExpiresIn.Should().Be(3600);
-            response.TokenType.Should().Be("Bearer");
-            response.IdentityToken.Should().BeNull();
-            response.RefreshToken.Should().BeNull();
+            response.IsError.ShouldBeFalse();
+            response.HttpStatusCode.ShouldBe(HttpStatusCode.OK);
+            response.ExpiresIn.ShouldBe(3600);
+            response.TokenType.ShouldBe("Bearer");
+            response.IdentityToken.ShouldBeNull();
+            response.RefreshToken.ShouldBeNull();
 
             var payload = GetPayload(response);
 
-            payload.Count().Should().Be(9);
-            payload.Should().Contain("iss", "https://idsvr4");
-            payload.Should().Contain("client_id", "client.dynamic");
-            payload.Should().Contain("client_extra", "extra_claim");
+            payload.Count().ShouldBe(9);
+            payload.ShouldContainKeyAndValue("iss", "https://idsvr4");
+            payload.ShouldContainKeyAndValue("client_id", "client.dynamic");
+            payload.ShouldContainKeyAndValue("client_extra", "extra_claim");
 
-            payload["aud"].Should().Be("api");
+            payload["aud"].ShouldBe("api");
 
             var scopes = payload["scope"] as JArray;
-            scopes.First().ToString().Should().Be("api1");
+            scopes.First().ToString().ShouldBe("api1");
         }
 
         private Dictionary<string, object> GetPayload(TokenResponse response)

@@ -4,7 +4,7 @@
 
 using System.Collections.Specialized;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using Duende.IdentityModel;
 using IdentityServer.UnitTests.Common;
 using IdentityServer.UnitTests.Validation.Setup;
@@ -32,7 +32,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
             
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -48,7 +48,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
             
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -64,7 +64,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
             
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -80,7 +80,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
             
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -97,7 +97,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -114,7 +114,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -131,7 +131,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -148,7 +148,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -165,7 +165,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -182,7 +182,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
             
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -199,7 +199,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
             
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -215,7 +215,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
             
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
 
         [Fact]
@@ -232,7 +232,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeFalse();
+            result.IsError.ShouldBeFalse();
         }
     }
 }

@@ -4,7 +4,7 @@
 
 using Duende.IdentityModel;
 using Duende.IdentityModel.Client;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer.IntegrationTests.Clients.Setup;
 using IdentityServer.IntegrationTests.Common;
 using Microsoft.AspNetCore.Hosting;
@@ -156,8 +156,8 @@ namespace IdentityServer.IntegrationTests.Clients
                 Scope = "api1"
             });
 
-            response.IsError.Should().BeTrue();
-            response.Error.Should().Be("invalid_client");
+            response.IsError.ShouldBeTrue();
+            response.Error.ShouldBe("invalid_client");
         }
 
         [Fact]
@@ -176,9 +176,9 @@ namespace IdentityServer.IntegrationTests.Clients
                 Scope = "api1"
             });
 
-            response.IsError.Should().Be(true);
-            response.Error.Should().Be(OidcConstants.TokenErrors.InvalidClient);
-            response.ErrorType.Should().Be(ResponseErrorType.Protocol);
+            response.IsError.ShouldBe(true);
+            response.Error.ShouldBe(OidcConstants.TokenErrors.InvalidClient);
+            response.ErrorType.ShouldBe(ResponseErrorType.Protocol);
         }
 
         [Fact]
@@ -193,9 +193,9 @@ namespace IdentityServer.IntegrationTests.Clients
                 Scope = "api1"
             });
 
-            response.IsError.Should().Be(true);
-            response.Error.Should().Be(OidcConstants.TokenErrors.InvalidClient);
-            response.ErrorType.Should().Be(ResponseErrorType.Protocol);
+            response.IsError.ShouldBe(true);
+            response.Error.ShouldBe(OidcConstants.TokenErrors.InvalidClient);
+            response.ErrorType.ShouldBe(ResponseErrorType.Protocol);
         }
 
         [Fact]
@@ -217,9 +217,9 @@ namespace IdentityServer.IntegrationTests.Clients
                 Scope = "api1"
             });
 
-            response.IsError.Should().Be(true);
-            response.Error.Should().Be(OidcConstants.TokenErrors.InvalidClient);
-            response.ErrorType.Should().Be(ResponseErrorType.Protocol);
+            response.IsError.ShouldBe(true);
+            response.Error.ShouldBe(OidcConstants.TokenErrors.InvalidClient);
+            response.ErrorType.ShouldBe(ResponseErrorType.Protocol);
         }
 
         [Fact]
@@ -237,9 +237,9 @@ namespace IdentityServer.IntegrationTests.Clients
                 Scope = "api1"
             });
 
-            response.IsError.Should().Be(true);
-            response.Error.Should().Be(OidcConstants.TokenErrors.InvalidClient);
-            response.ErrorType.Should().Be(ResponseErrorType.Protocol);
+            response.IsError.ShouldBe(true);
+            response.Error.ShouldBe(OidcConstants.TokenErrors.InvalidClient);
+            response.ErrorType.ShouldBe(ResponseErrorType.Protocol);
         }
 
         private async Task<TokenResponse> GetToken(FormUrlEncodedContent body)
@@ -250,23 +250,23 @@ namespace IdentityServer.IntegrationTests.Clients
 
         private void AssertValidToken(TokenResponse response)
         {
-            response.IsError.Should().Be(false);
-            response.ExpiresIn.Should().Be(3600);
-            response.TokenType.Should().Be("Bearer");
-            response.IdentityToken.Should().BeNull();
-            response.RefreshToken.Should().BeNull();
+            response.IsError.ShouldBe(false);
+            response.ExpiresIn.ShouldBe(3600);
+            response.TokenType.ShouldBe("Bearer");
+            response.IdentityToken.ShouldBeNull();
+            response.RefreshToken.ShouldBeNull();
 
             var payload = GetPayload(response);
             
-            payload.Count().Should().Be(8);
-            payload.Should().Contain("iss", "https://idsvr4");
-            payload.Should().Contain("client_id", ClientId);
-            payload.Keys.Should().Contain("iat");
+            payload.Count().ShouldBe(8);
+            payload.ShouldContainKeyAndValue("iss", "https://idsvr4");
+            payload.ShouldContainKeyAndValue("client_id", ClientId);
+            payload.Keys.ShouldContain("iat");
             
             var scopes = payload["scope"] as JArray;
-            scopes.First().ToString().Should().Be("api1");
+            scopes.First().ToString().ShouldBe("api1");
 
-            payload["aud"].Should().Be("api");
+            payload["aud"].ShouldBe("api");
         }
 
         private Dictionary<string, object> GetPayload(TokenResponse response)

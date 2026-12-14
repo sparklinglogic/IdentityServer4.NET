@@ -5,7 +5,7 @@
 using System;
 using System.Collections.Specialized;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using Duende.IdentityModel;
 using IdentityServer.UnitTests.Validation.Setup;
 using IdentityServer4.Validation;
@@ -37,7 +37,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var result = await _subject.ValidateAsync(parameters);
 
-            _stubAuthorizeRequestValidator.WasCalled.Should().BeTrue();
+            _stubAuthorizeRequestValidator.WasCalled.ShouldBeTrue();
         }
 
         [Fact]
@@ -56,9 +56,9 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             };
             var result = await _subject.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be("foo");
-            result.ErrorDescription.Should().Be("bar");
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe("foo");
+            result.ErrorDescription.ShouldBe("bar");
         }
     }
 

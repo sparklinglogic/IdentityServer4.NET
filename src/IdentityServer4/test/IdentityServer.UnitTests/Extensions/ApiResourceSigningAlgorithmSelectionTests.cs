@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer4.Models;
 using Xunit;
 
@@ -16,7 +16,7 @@ namespace IdentityServer.UnitTests.Extensions
 
             var allowedAlgorithms = new List<ApiResource> { resource }.FindMatchingSigningAlgorithms();
 
-            allowedAlgorithms.Count().Should().Be(0);
+            allowedAlgorithms.Count().ShouldBe(0);
         }
         
         [Fact]
@@ -27,7 +27,7 @@ namespace IdentityServer.UnitTests.Extensions
 
             var allowedAlgorithms = new List<ApiResource> { resource1, resource2 }.FindMatchingSigningAlgorithms();
 
-            allowedAlgorithms.Count().Should().Be(0);
+            allowedAlgorithms.Count().ShouldBe(0);
         }
         
         [Theory]
@@ -69,12 +69,12 @@ namespace IdentityServer.UnitTests.Extensions
             if (expectedAlgorithms.Any())
             {
                 var allowedAlgorithms = new List<ApiResource> { resource1, resource2 }.FindMatchingSigningAlgorithms();
-                allowedAlgorithms.Should().BeEquivalentTo(expectedAlgorithms);
+                allowedAlgorithms.ToArray().ShouldBeEquivalentTo(expectedAlgorithms);
             }
             else
             {
                 Action act = () => new List<ApiResource> { resource1, resource2 }.FindMatchingSigningAlgorithms();
-                act.Should().Throw<InvalidOperationException>();
+                act.ShouldThrow<InvalidOperationException>();
             }
         }
         
@@ -128,12 +128,12 @@ namespace IdentityServer.UnitTests.Extensions
             if (expectedAlgorithms.Any())
             {
                 var allowedAlgorithms = new List<ApiResource> {resource1, resource2, resource3}.FindMatchingSigningAlgorithms();
-                allowedAlgorithms.Should().BeEquivalentTo(expectedAlgorithms);
+                allowedAlgorithms.ToArray().ShouldBeEquivalentTo(expectedAlgorithms);
             }
             else
             {
                 Action act = () => new List<ApiResource> {resource1, resource2, resource3}.FindMatchingSigningAlgorithms();
-                act.Should().Throw<InvalidOperationException>();
+                act.ShouldThrow<InvalidOperationException>();
             }
         }
     }

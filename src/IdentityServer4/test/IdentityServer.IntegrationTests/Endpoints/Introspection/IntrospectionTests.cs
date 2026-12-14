@@ -9,7 +9,7 @@ using System.Net.Http;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using Duende.IdentityModel.Client;
 using IdentityServer.IntegrationTests.Endpoints.Introspection.Setup;
 using Microsoft.AspNetCore.Hosting;
@@ -67,7 +67,7 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
 
             var response = await _client.PostAsync(IntrospectionEndpoint, new FormUrlEncodedContent(form));
 
-            response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+            response.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
         }
 
         [Fact]
@@ -79,7 +79,7 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
             _client.SetBasicAuthentication("unknown", "invalid");
             var response = await _client.PostAsync(IntrospectionEndpoint, new FormUrlEncodedContent(form));
 
-            response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+            response.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
         }
 
         [Fact]
@@ -91,7 +91,7 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
             _client.SetBasicAuthentication("api1", "invalid");
             var response = await _client.PostAsync(IntrospectionEndpoint, new FormUrlEncodedContent(form));
 
-            response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+            response.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
         }
 
         [Fact]
@@ -103,7 +103,7 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
             _client.SetBasicAuthentication("api1", "secret");
             var response = await _client.PostAsync(IntrospectionEndpoint, new FormUrlEncodedContent(form));
 
-            response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+            response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         }
 
         [Fact]
@@ -119,8 +119,8 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
                 Token = "invalid"
             });
 
-            introspectionResponse.IsActive.Should().Be(false);
-            introspectionResponse.IsError.Should().Be(false);
+            introspectionResponse.IsActive.ShouldBe(false);
+            introspectionResponse.IsError.ShouldBe(false);
         }
 
         [Fact]
@@ -145,7 +145,7 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
 
             var client = new HttpClient(_handler);
             var response = await client.PostAsync(IntrospectionEndpoint, new StringContent(json, Encoding.UTF8, "application/json"));
-            response.StatusCode.Should().Be(HttpStatusCode.UnsupportedMediaType);
+            response.StatusCode.ShouldBe(HttpStatusCode.UnsupportedMediaType);
         }
 
         [Fact]
@@ -169,15 +169,15 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
                 Token = tokenResponse.AccessToken
             });
 
-            introspectionResponse.IsActive.Should().Be(true);
-            introspectionResponse.IsError.Should().Be(false);
+            introspectionResponse.IsActive.ShouldBe(true);
+            introspectionResponse.IsError.ShouldBe(false);
 
             var scopes = from c in introspectionResponse.Claims
                          where c.Type == "scope"
                          select c;
 
-            scopes.Count().Should().Be(1);
-            scopes.First().Value.Should().Be("api1");
+            scopes.Count().ShouldBe(1);
+            scopes.First().Value.ShouldBe("api1");
         }
 
         [Fact]
@@ -203,15 +203,15 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
 
             var values = introspectionResponse.Json.ToObject<Dictionary<string, object>>();
 
-            values["aud"].GetType().Name.Should().Be("String");
-            values["iss"].GetType().Name.Should().Be("String");
-            values["nbf"].GetType().Name.Should().Be("Int64");
-            values["exp"].GetType().Name.Should().Be("Int64");
-            values["client_id"].GetType().Name.Should().Be("String");
-            values["active"].GetType().Name.Should().Be("Boolean");
-            values["scope"].GetType().Name.Should().Be("String");
+            values["aud"].GetType().Name.ShouldBe("String");
+            values["iss"].GetType().Name.ShouldBe("String");
+            values["nbf"].GetType().Name.ShouldBe("Int64");
+            values["exp"].GetType().Name.ShouldBe("Int64");
+            values["client_id"].GetType().Name.ShouldBe("String");
+            values["active"].GetType().Name.ShouldBe("Boolean");
+            values["scope"].GetType().Name.ShouldBe("String");
 
-            values["scope"].ToString().Should().Be("api1");
+            values["scope"].ToString().ShouldBe("api1");
         }
 
         [Fact]
@@ -229,7 +229,7 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
                 Scope = "api1",
             });
 
-            tokenResponse.IsError.Should().BeFalse();
+            tokenResponse.IsError.ShouldBeFalse();
 
             var introspectionResponse = await _client.IntrospectTokenAsync(new TokenIntrospectionRequest
             {
@@ -242,17 +242,17 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
 
             var values = introspectionResponse.Json.ToObject<Dictionary<string, object>>();
 
-            values["aud"].GetType().Name.Should().Be("String");
-            values["iss"].GetType().Name.Should().Be("String");
-            values["nbf"].GetType().Name.Should().Be("Int64");
-            values["exp"].GetType().Name.Should().Be("Int64");
-            values["auth_time"].GetType().Name.Should().Be("Int64");
-            values["client_id"].GetType().Name.Should().Be("String");
-            values["sub"].GetType().Name.Should().Be("String");
-            values["active"].GetType().Name.Should().Be("Boolean");
-            values["scope"].GetType().Name.Should().Be("String");
+            values["aud"].GetType().Name.ShouldBe("String");
+            values["iss"].GetType().Name.ShouldBe("String");
+            values["nbf"].GetType().Name.ShouldBe("Int64");
+            values["exp"].GetType().Name.ShouldBe("Int64");
+            values["auth_time"].GetType().Name.ShouldBe("Int64");
+            values["client_id"].GetType().Name.ShouldBe("String");
+            values["sub"].GetType().Name.ShouldBe("String");
+            values["active"].GetType().Name.ShouldBe("Boolean");
+            values["scope"].GetType().Name.ShouldBe("String");
 
-            values["scope"].ToString().Should().Be("api1");
+            values["scope"].ToString().ShouldBe("api1");
         }
 
         [Fact]
@@ -268,7 +268,7 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
                 Scope = "api2 api3-a api3-b",
             });
 
-            tokenResponse.IsError.Should().BeFalse();
+            tokenResponse.IsError.ShouldBeFalse();
 
             var introspectionResponse = await _client.IntrospectTokenAsync(new TokenIntrospectionRequest
             {
@@ -281,23 +281,23 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
 
             var values = introspectionResponse.Json.ToObject<Dictionary<string, object>>();
 
-            values["aud"].GetType().Name.Should().Be("JArray");
+            values["aud"].GetType().Name.ShouldBe("JArray");
 
             var audiences = ((JArray)values["aud"]);
             foreach (var aud in audiences)
             {
-                aud.Type.Should().Be(JTokenType.String);
+                aud.Type.ShouldBe(JTokenType.String);
             }
 
-            values["iss"].GetType().Name.Should().Be("String");
-            values["nbf"].GetType().Name.Should().Be("Int64");
-            values["exp"].GetType().Name.Should().Be("Int64");
-            values["client_id"].GetType().Name.Should().Be("String");
-            values["active"].GetType().Name.Should().Be("Boolean");
-            values["scope"].GetType().Name.Should().Be("String");
+            values["iss"].GetType().Name.ShouldBe("String");
+            values["nbf"].GetType().Name.ShouldBe("Int64");
+            values["exp"].GetType().Name.ShouldBe("Int64");
+            values["client_id"].GetType().Name.ShouldBe("String");
+            values["active"].GetType().Name.ShouldBe("Boolean");
+            values["scope"].GetType().Name.ShouldBe("String");
 
             var scopes = values["scope"].ToString();
-            scopes.Should().Be("api3-a api3-b");
+            scopes.ShouldBe("api3-a api3-b");
         }
 
         [Fact]
@@ -313,7 +313,7 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
                 Scope = "api3-a api3-b",
             });
 
-            tokenResponse.IsError.Should().BeFalse();
+            tokenResponse.IsError.ShouldBeFalse();
 
             var introspectionResponse = await _client.IntrospectTokenAsync(new TokenIntrospectionRequest
             {
@@ -326,16 +326,16 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
 
             var values = introspectionResponse.Json.ToObject<Dictionary<string, object>>();
 
-            values["aud"].GetType().Name.Should().Be("String");
-            values["iss"].GetType().Name.Should().Be("String"); 
-            values["nbf"].GetType().Name.Should().Be("Int64"); 
-            values["exp"].GetType().Name.Should().Be("Int64"); 
-            values["client_id"].GetType().Name.Should().Be("String"); 
-            values["active"].GetType().Name.Should().Be("Boolean"); 
-            values["scope"].GetType().Name.Should().Be("String");
+            values["aud"].GetType().Name.ShouldBe("String");
+            values["iss"].GetType().Name.ShouldBe("String"); 
+            values["nbf"].GetType().Name.ShouldBe("Int64"); 
+            values["exp"].GetType().Name.ShouldBe("Int64"); 
+            values["client_id"].GetType().Name.ShouldBe("String"); 
+            values["active"].GetType().Name.ShouldBe("Boolean"); 
+            values["scope"].GetType().Name.ShouldBe("String");
 
             var scopes = values["scope"].ToString();
-            scopes.Should().Be("api3-a api3-b");
+            scopes.ShouldBe("api3-a api3-b");
         }
 
         [Fact]
@@ -351,7 +351,7 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
                 Scope = "api1 api2 api3-a",
             });
 
-            tokenResponse.IsError.Should().BeFalse();
+            tokenResponse.IsError.ShouldBeFalse();
 
             var introspectionResponse = await _client.IntrospectTokenAsync(new TokenIntrospectionRequest
             {
@@ -362,15 +362,15 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
                 Token = tokenResponse.AccessToken
             });
 
-            introspectionResponse.IsActive.Should().BeTrue();
-            introspectionResponse.IsError.Should().BeFalse();
+            introspectionResponse.IsActive.ShouldBeTrue();
+            introspectionResponse.IsError.ShouldBeFalse();
 
             var scopes = from c in introspectionResponse.Claims
                          where c.Type == "scope"
                          select c.Value;
 
-            scopes.Count().Should().Be(1);
-            scopes.First().Should().Be("api3-a");
+            scopes.Count().ShouldBe(1);
+            scopes.First().ShouldBe("api3-a");
         }
 
         [Fact]
@@ -395,15 +395,15 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
                 Token = tokenResponse.AccessToken
             });
 
-            introspectionResponse.IsActive.Should().Be(true);
-            introspectionResponse.IsError.Should().Be(false);
+            introspectionResponse.IsActive.ShouldBe(true);
+            introspectionResponse.IsError.ShouldBe(false);
 
             var scopes = from c in introspectionResponse.Claims
                          where c.Type == "scope"
                          select c;
 
-            scopes.Count().Should().Be(1);
-            scopes.First().Value.Should().Be("api1");
+            scopes.Count().ShouldBe(1);
+            scopes.First().Value.ShouldBe("api1");
         }
 
         [Fact]
@@ -428,8 +428,8 @@ namespace IdentityServer.IntegrationTests.Endpoints.Introspection
                 Token = tokenResponse.AccessToken
             });
 
-            introspectionResponse.IsActive.Should().Be(false);
-            introspectionResponse.IsError.Should().Be(false);
+            introspectionResponse.IsActive.ShouldBe(false);
+            introspectionResponse.IsError.ShouldBe(false);
         }
     }
 

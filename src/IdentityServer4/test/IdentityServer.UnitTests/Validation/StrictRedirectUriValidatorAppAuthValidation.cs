@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+using Shouldly;
 using IdentityServer.UnitTests.Common;
 using IdentityServer4.Models;
 using IdentityServer4.Validation;
@@ -44,7 +44,7 @@ namespace IdentityServer.UnitTests.Validation
 
             var result = await strictRedirectUriValidatorAppAuthValidator.IsRedirectUriValidAsync(requestedUri, clientWithValidLoopbackRedirectUri);
 
-            result.Should().BeTrue();
+            result.ShouldBeTrue();
         }
 
         [Theory]
@@ -71,7 +71,7 @@ namespace IdentityServer.UnitTests.Validation
 
             var result = await strictRedirectUriValidatorAppAuthValidator.IsRedirectUriValidAsync(requestedUri, clientWithValidLoopbackRedirectUri);
 
-            result.Should().BeFalse();
+            result.ShouldBeFalse();
         }
     }
 }

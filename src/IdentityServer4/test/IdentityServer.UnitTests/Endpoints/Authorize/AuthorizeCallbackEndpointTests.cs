@@ -1,10 +1,10 @@
-﻿// Copyright (c) Brock Allen & Dominick Baier. All rights reserved.
+// Copyright (c) Brock Allen & Dominick Baier. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See LICENSE in the project root for license information.
 
 using System.Collections.Specialized;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer.UnitTests.Common;
 using IdentityServer4;
 using IdentityServer4.Configuration;
@@ -75,7 +75,7 @@ namespace IdentityServer.UnitTests.Endpoints.Authorize
 
             var result = await _subject.ProcessAsync(_context);
 
-            result.Should().BeOfType<AuthorizeResult>();
+            result.ShouldBeOfType<AuthorizeResult>();
         }
 
         [Fact]
@@ -88,7 +88,7 @@ namespace IdentityServer.UnitTests.Endpoints.Authorize
 
             var result = await _subject.ProcessAsync(_context);
 
-            result.Should().BeOfType<AuthorizeResult>();
+            result.ShouldBeOfType<AuthorizeResult>();
         }
 
         [Fact]
@@ -112,8 +112,8 @@ namespace IdentityServer.UnitTests.Endpoints.Authorize
 
             var result = await _subject.ProcessAsync(_context);
 
-            result.Should().BeOfType<AuthorizeResult>();
-            ((AuthorizeResult)result).Response.IsError.Should().BeTrue();
+            result.ShouldBeOfType<AuthorizeResult>();
+            ((AuthorizeResult)result).Response.IsError.ShouldBeTrue();
         }
 
         [Fact]
@@ -139,7 +139,7 @@ namespace IdentityServer.UnitTests.Endpoints.Authorize
 
             var result = await _subject.ProcessAsync(_context);
 
-            result.Should().BeOfType<ConsentPageResult>();
+            result.ShouldBeOfType<ConsentPageResult>();
         }
 
         [Fact]
@@ -151,8 +151,8 @@ namespace IdentityServer.UnitTests.Endpoints.Authorize
             var result = await _subject.ProcessAsync(_context);
 
             var statusCode = result as StatusCodeResult;
-            statusCode.Should().NotBeNull();
-            statusCode.StatusCode.Should().Be(405);
+            statusCode.ShouldNotBeNull();
+            statusCode.StatusCode.ShouldBe(405);
         }
 
         [Fact]
@@ -176,7 +176,7 @@ namespace IdentityServer.UnitTests.Endpoints.Authorize
 
             var result = await _subject.ProcessAsync(_context);
 
-            _mockUserConsentResponseMessageStore.Messages.Count.Should().Be(0);
+            _mockUserConsentResponseMessageStore.Messages.Count.ShouldBe(0);
         }
 
         [Fact]
@@ -200,7 +200,7 @@ namespace IdentityServer.UnitTests.Endpoints.Authorize
 
             var result = await _subject.ProcessAsync(_context);
 
-            result.Should().BeOfType<AuthorizeResult>();
+            result.ShouldBeOfType<AuthorizeResult>();
         }
 
         internal void Init()

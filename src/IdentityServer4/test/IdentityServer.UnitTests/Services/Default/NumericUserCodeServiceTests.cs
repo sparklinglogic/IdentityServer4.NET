@@ -1,5 +1,5 @@
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer4.Services;
 using Xunit;
 
@@ -15,8 +15,8 @@ namespace IdentityServer.UnitTests.Services.Default
             var userCode = await sut.GenerateAsync();
             var userCodeInt = int.Parse(userCode);
 
-            userCodeInt.Should().BeGreaterThanOrEqualTo(100000000);
-            userCodeInt.Should().BeLessThanOrEqualTo(999999999);
+            userCodeInt.ShouldBeGreaterThanOrEqualTo(100000000);
+            userCodeInt.ShouldBeLessThanOrEqualTo(999999999);
         }
     }
 }

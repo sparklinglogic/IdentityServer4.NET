@@ -1,4 +1,4 @@
-using FluentAssertions;
+using Shouldly;
 using IdentityServer4.Models;
 using IdentityServer4.Test;
 using Newtonsoft.Json.Linq;
@@ -91,10 +91,10 @@ namespace IdentityServer.IntegrationTests.Endpoints.Token
             _mockPipeline.BackChannelClient.DefaultRequestHeaders.Add("Referer", "http://127.0.0.1:33086/appservice/appservice?t=1564165664142?load");
             var response = await _mockPipeline.BackChannelClient.PostAsync(IdentityServerPipeline.TokenEndpoint, form);
 
-            response.StatusCode.Should().Be(HttpStatusCode.OK);
+            response.StatusCode.ShouldBe(HttpStatusCode.OK);
             var json = await response.Content.ReadAsStringAsync();
             var result = JObject.Parse(json);
-            result.ContainsKey("error").Should().BeFalse();
+            result.ContainsKey("error").ShouldBeFalse();
         }
 
         [Fact]
@@ -114,10 +114,10 @@ namespace IdentityServer.IntegrationTests.Endpoints.Token
             _mockPipeline.BackChannelClient.DefaultRequestHeaders.Add("Referer", "http://127.0.0.1:33086/appservice/appservice?t=1564165664142?load");
             var response = await _mockPipeline.BackChannelClient.PostAsync(IdentityServerPipeline.TokenEndpoint, form);
 
-            response.StatusCode.Should().Be(HttpStatusCode.OK);
+            response.StatusCode.ShouldBe(HttpStatusCode.OK);
             var json = await response.Content.ReadAsStringAsync();
             var result = JObject.Parse(json);
-            result.ContainsKey("error").Should().BeFalse();
+            result.ContainsKey("error").ShouldBeFalse();
         }
     }
 }

@@ -3,9 +3,11 @@
 
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer4.EntityFramework.DbContexts;
 using IdentityServer4.EntityFramework.Mappers;
 using IdentityServer4.EntityFramework.Options;
@@ -37,7 +39,7 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
             {
                 var store = new ClientStore(context, FakeLogger<ClientStore>.Create());
                 var client = await store.FindClientByIdAsync(Guid.NewGuid().ToString());
-                client.Should().BeNull();
+                client.ShouldBeNull();
             }
         }
 
@@ -63,7 +65,7 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
                 client = await store.FindClientByIdAsync(testClient.ClientId);
             }
 
-            client.Should().NotBeNull();
+            client.ShouldNotBeNull();
         }
 
         [Theory, MemberData(nameof(TestDatabaseProviders))]
@@ -73,16 +75,18 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
             {
                 ClientId = "properties_test_client",
                 ClientName = "Properties Test Client",
-                AllowedCorsOrigins = {"https://localhost"},
+                AllowedCorsOrigins = new List<string> {"https://localhost"},
                 AllowedGrantTypes = GrantTypes.HybridAndClientCredentials,
-                AllowedScopes = {"openid", "profile", "api1"},
-                Claims = {new ClientClaim("test", "value")},
-                ClientSecrets = {new Secret("secret".Sha256())},
-                IdentityProviderRestrictions = {"AD"},
-                PostLogoutRedirectUris = {"https://locahost/signout-callback"},
+                AllowedScopes = new List<string> {"openid", "profile", "api1"},
+                Claims = new List<ClientClaim> {new ClientClaim("test", "value")},
+                ClientSecrets = new List<Secret> {new Secret("secret".Sha256())},
+                IdentityProviderRestrictions = new List<string> {"AD"},
+                PostLogoutRedirectUris = new List<string> {"https://locahost/signout-callback"},
                 Properties = {{"foo1", "bar1"}, {"foo2", "bar2"},},
-                RedirectUris = {"https://locahost/signin"}
+                RedirectUris = new List<string>{"https://locahost/signin"}
             };
+
+            testClient.AllowedIdentityTokenSigningAlgorithms = new List<string>();
 
             using (var context = new ConfigurationDbContext(options, StoreOptions))
             {
@@ -97,7 +101,7 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
                 client = await store.FindClientByIdAsync(testClient.ClientId);
             }
 
-            client.Should().BeEquivalentTo(testClient);
+            client.ShouldBeEquivalentTo(testClient);
         }
 
         [Theory, MemberData(nameof(TestDatabaseProviders))]
@@ -107,10 +111,16 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
             {
                 ClientId = "test_client_with_uris",
                 ClientName = "Test client with URIs",
-                AllowedScopes = {"openid", "profile", "api1"},
+                AllowedScopes = new List<string> {"openid", "profile", "api1"},
                 AllowedGrantTypes = GrantTypes.CodeAndClientCredentials
             };
-
+            testClient.ClientSecrets = new List<Secret>();
+            testClient.Claims = new List<ClientClaim>();
+            testClient.AllowedIdentityTokenSigningAlgorithms = new List<string>();
+            testClient.IdentityProviderRestrictions = new List<string>();
+            testClient.RedirectUris = new List<string>();
+            testClient.PostLogoutRedirectUris = new List<string>();
+            testClient.AllowedCorsOrigins = new List<string>();
             for (int i = 0; i < 50; i++)
             {
                 testClient.RedirectUris.Add($"https://localhost/{i}");
@@ -151,7 +161,7 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
                 if (result == task)
                 {
                     var client = await task;
-                    client.Should().BeEquivalentTo(testClient);
+                    client.ShouldBeEquivalentTo(testClient);
                 }
                 else
                 {

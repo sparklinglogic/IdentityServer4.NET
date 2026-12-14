@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using IdentityServer4.Extensions;
 using IdentityServer4.Services;
 using IdentityServer4.Validation;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer.UnitTests.Common;
 using Microsoft.Extensions.Logging;
 using IdentityServer.UnitTests.Endpoints.Authorize;
@@ -70,11 +70,11 @@ public class IsLocalUrlTests
         var actual = await interactionService.GetAuthorizationContextAsync(returnUrl);
         if (expected)
         {
-            actual.Should().NotBeNull();
+            actual.ShouldNotBeNull();
         }
         else
         {
-            actual.Should().BeNull();
+            actual.ShouldBeNull();
         }
     }
 
@@ -82,7 +82,7 @@ public class IsLocalUrlTests
     [MemberData(nameof(TestCases))]
     public void IsLocalUrl(string returnUrl, bool expected)
     {
-        returnUrl.IsLocalUrl().Should().Be(expected);
+        returnUrl.IsLocalUrl().ShouldBe(expected);
     }
 
     [Theory]
@@ -97,11 +97,11 @@ public class IsLocalUrlTests
         var actual = serverUrls.GetIdentityServerRelativeUrl(returnUrl);
         if (expected)
         {
-            actual.Should().NotBeNull();
+            actual.ShouldNotBeNull();
         }
         else
         {
-            actual.Should().BeNull();
+            actual.ShouldBeNull();
         }
     }
 
@@ -113,11 +113,11 @@ public class IsLocalUrlTests
         var actual = await oidcParser.ParseAsync(returnUrl);
         if (expected)
         {
-            actual.Should().NotBeNull();
+            actual.ShouldNotBeNull();
         }
         else
         {
-            actual.Should().BeNull();
+            actual.ShouldBeNull();
         }
     }
 
@@ -126,7 +126,7 @@ public class IsLocalUrlTests
     public void OidcReturnUrlParser_IsValidReturnUrl(string returnUrl, bool expected)
     {
         var oidcParser = GetOidcReturnUrlParser();
-        oidcParser.IsValidReturnUrl(returnUrl).Should().Be(expected);
+        oidcParser.IsValidReturnUrl(returnUrl).ShouldBe(expected);
     }
 
 
@@ -135,7 +135,7 @@ public class IsLocalUrlTests
     public void ReturnUrlParser_IsValidReturnUrl(string returnUrl, bool expected)
     {
         var parser = GetReturnUrlParser();
-        parser.IsValidReturnUrl(returnUrl).Should().Be(expected);
+        parser.IsValidReturnUrl(returnUrl).ShouldBe(expected);
     }
 
     [Theory]
@@ -146,11 +146,11 @@ public class IsLocalUrlTests
         var actual = await parser.ParseAsync(returnUrl);
         if (expected)
         {
-            actual.Should().NotBeNull();
+            actual.ShouldNotBeNull();
         }
         else
         {
-            actual.Should().BeNull();
+            actual.ShouldBeNull();
         }
     }
 

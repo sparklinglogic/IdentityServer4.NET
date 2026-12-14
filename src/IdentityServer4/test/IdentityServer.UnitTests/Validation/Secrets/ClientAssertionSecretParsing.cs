@@ -7,7 +7,7 @@ using System.IO;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer.UnitTests.Common;
 using IdentityServer4;
 using IdentityServer4.Configuration;
@@ -38,7 +38,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var secret = await _parser.ParseAsync(context);
 
-            secret.Should().BeNull();
+            secret.ShouldBeNull();
         }
 
         [Fact]
@@ -56,10 +56,10 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var secret = await _parser.ParseAsync(context);
 
-            secret.Should().NotBeNull();
-            secret.Type.Should().Be(IdentityServerConstants.ParsedSecretTypes.JwtBearer);
-            secret.Id.Should().Be("client");
-            secret.Credential.Should().Be(tokenString);
+            secret.ShouldNotBeNull();
+            secret.Type.ShouldBe(IdentityServerConstants.ParsedSecretTypes.JwtBearer);
+            secret.Id.ShouldBe("client");
+            secret.Credential.ShouldBe(tokenString);
         }
 
         [Fact]
@@ -74,7 +74,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var secret = await _parser.ParseAsync(context);
 
-            secret.Should().BeNull();
+            secret.ShouldBeNull();
         }
 
         [Fact]
@@ -89,7 +89,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var secret = await _parser.ParseAsync(context);
 
-            secret.Should().BeNull();
+            secret.ShouldBeNull();
         }
 
         [Fact]
@@ -103,7 +103,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var secret = await _parser.ParseAsync(context);
 
-            secret.Should().BeNull();
+            secret.ShouldBeNull();
         }
 
         [Fact]
@@ -119,7 +119,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var secret = await _parser.ParseAsync(context);
 
-            secret.Should().BeNull();
+            secret.ShouldBeNull();
         }
 
         [Fact]
@@ -135,7 +135,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var secret = await _parser.ParseAsync(context);
 
-            secret.Should().BeNull();
+            secret.ShouldBeNull();
         }
     }
 }

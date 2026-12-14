@@ -4,7 +4,7 @@
 
 using System.Collections.Specialized;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using Duende.IdentityModel;
 using IdentityServer.UnitTests.Common;
 using IdentityServer.UnitTests.Validation.Setup;
@@ -36,8 +36,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().Be(true);
-            result.ErrorDescription.Should().Be("Transform algorithm not supported");
+            result.IsError.ShouldBe(true);
+            result.ErrorDescription.ShouldBe("Transform algorithm not supported");
         }
 
         [Theory]
@@ -57,7 +57,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().Be(false);
+            result.IsError.ShouldBe(false);
         }
 
         [Theory]
@@ -76,7 +76,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().Be(false);
+            result.IsError.ShouldBe(false);
         }
 
         [Theory]
@@ -95,8 +95,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().Be(true);
-            result.ErrorDescription.Should().Be("Transform algorithm not supported");
+            result.IsError.ShouldBe(true);
+            result.ErrorDescription.ShouldBe("Transform algorithm not supported");
         }
 
 
@@ -113,9 +113,9 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().Be(true);
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
-            result.ErrorDescription.Should().Be("code challenge required");
+            result.IsError.ShouldBe(true);
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.ErrorDescription.ShouldBe("code challenge required");
         }
 
         [Fact]
@@ -131,9 +131,9 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().Be(true);
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
-            result.ErrorDescription.Should().Be("code challenge required");
+            result.IsError.ShouldBe(true);
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.ErrorDescription.ShouldBe("code challenge required");
         }
 
         [Theory]
@@ -155,9 +155,9 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().Be(true);
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
-            result.ErrorDescription.Should().Be("Transform algorithm not supported");
+            result.IsError.ShouldBe(true);
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.ErrorDescription.ShouldBe("Transform algorithm not supported");
         }
 
         [Theory]
@@ -179,8 +179,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().Be(true);
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBe(true);
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Theory]
@@ -202,8 +202,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().Be(true);
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBe(true);
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
     }
 }

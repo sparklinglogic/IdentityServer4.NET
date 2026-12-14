@@ -5,7 +5,7 @@
 using System;
 using System.Collections.Specialized;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using Duende.IdentityModel;
 using IdentityServer.UnitTests.Validation.Setup;
 using IdentityServer4;
@@ -25,7 +25,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             Func<Task> act = () => validator.ValidateAsync(null);
 
-            await act.Should().ThrowAsync<ArgumentNullException>();
+            await act.ShouldThrowAsync<ArgumentNullException>();
         }
 
         [Fact]
@@ -35,8 +35,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(new NameValueCollection());
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         // fails because openid scope is requested, but no response type that indicates an identity token
@@ -53,8 +53,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidScope);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidScope);
         }
 
         [Fact]
@@ -71,8 +71,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -88,8 +88,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidScope);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidScope);
         }
 
         [Fact]
@@ -105,8 +105,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -121,8 +121,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -137,8 +137,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -153,8 +153,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -170,8 +170,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -187,8 +187,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -203,8 +203,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.UnsupportedResponseType);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.UnsupportedResponseType);
         }
 
         [Fact]
@@ -220,8 +220,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.UnsupportedResponseType);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.UnsupportedResponseType);
         }
 
         [Fact]
@@ -238,8 +238,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -256,8 +256,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -274,8 +274,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -292,8 +292,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -310,8 +310,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -328,8 +328,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -346,8 +346,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -364,8 +364,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -382,8 +382,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Fact]
@@ -401,8 +401,8 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
 
-            result.IsError.Should().BeTrue();
-            result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            result.IsError.ShouldBeTrue();
+            result.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
     }
 }

@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using Duende.IdentityModel;
 using IdentityServer.UnitTests.Common;
 using IdentityServer.UnitTests.Services.Default;
@@ -84,7 +84,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var result = await _validator.ValidateAsync(client.ClientSecrets, secret);
 
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
         }
 
         [Fact]
@@ -102,7 +102,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var result = await _validator.ValidateAsync(client.ClientSecrets, secret);
 
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
         }
 
         [Fact]
@@ -120,7 +120,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var result = await _validator.ValidateAsync(client.ClientSecrets, secret);
 
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
         
         [Fact]
@@ -138,10 +138,10 @@ namespace IdentityServer.UnitTests.Validation.Secrets
             };
 
             var result = await _validator.ValidateAsync(client.ClientSecrets, secret);
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
             
             result = await _validator.ValidateAsync(client.ClientSecrets, secret);
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
         }
 
         [Fact]
@@ -159,7 +159,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var result = await _validator.ValidateAsync(client.ClientSecrets, secret);
 
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
         }
 
         [Fact]
@@ -180,7 +180,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var result = await _validator.ValidateAsync(client.ClientSecrets, secret);
 
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
         }
 
         [Fact]
@@ -201,7 +201,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var result = await _validator.ValidateAsync(client.ClientSecrets, secret);
 
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
         }
 
         [Fact]
@@ -220,7 +220,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var result = await _validator.ValidateAsync(client.ClientSecrets, secret);
 
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
         }
 
         [Fact]
@@ -241,7 +241,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var result = await _validator.ValidateAsync(client.ClientSecrets, secret);
 
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
         }
     }
 }

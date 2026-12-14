@@ -5,12 +5,13 @@
 using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
+using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Security.Cryptography.X509Certificates;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using Duende.IdentityModel;
 using IdentityServer.IntegrationTests.Common;
 using IdentityServer4;
@@ -208,9 +209,9 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
             
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.ErrorMessage.Error.Should().Be("invalid_request");
-            _mockPipeline.ErrorMessage.ErrorDescription.Should().Be("Client must use request object, but no request or request_uri parameter present");
-            _mockPipeline.LoginRequest.Should().BeNull();
+            _mockPipeline.ErrorMessage.Error.ShouldBe("invalid_request");
+            _mockPipeline.ErrorMessage.ErrorDescription.ShouldBe("Client must use request object, but no request or request_uri parameter present");
+            _mockPipeline.LoginRequest.ShouldBeNull();
         }
 
         [Fact]
@@ -244,21 +245,21 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.LoginRequest.Should().NotBeNull();
-            _mockPipeline.LoginRequest.Client.ClientId.Should().Be(_client.ClientId);
-            _mockPipeline.LoginRequest.DisplayMode.Should().Be("popup");
-            _mockPipeline.LoginRequest.UiLocales.Should().Be("ui_locale_value");
-            _mockPipeline.LoginRequest.IdP.Should().Be("idp_value");
-            _mockPipeline.LoginRequest.Tenant.Should().Be("tenant_value");
-            _mockPipeline.LoginRequest.LoginHint.Should().Be("login_hint_value");
-            _mockPipeline.LoginRequest.AcrValues.Should().BeEquivalentTo(new string[] { "acr_2", "acr_1" });
+            _mockPipeline.LoginRequest.ShouldNotBeNull();
+            _mockPipeline.LoginRequest.Client.ClientId.ShouldBe(_client.ClientId);
+            _mockPipeline.LoginRequest.DisplayMode.ShouldBe("popup");
+            _mockPipeline.LoginRequest.UiLocales.ShouldBe("ui_locale_value");
+            _mockPipeline.LoginRequest.IdP.ShouldBe("idp_value");
+            _mockPipeline.LoginRequest.Tenant.ShouldBe("tenant_value");
+            _mockPipeline.LoginRequest.LoginHint.ShouldBe("login_hint_value");
+            _mockPipeline.LoginRequest.AcrValues.Order().ToArray().ShouldBeEquivalentTo(new string[] { "acr_1", "acr_2" });
 
-            _mockPipeline.LoginRequest.Parameters.AllKeys.Should().Contain("foo");
-            _mockPipeline.LoginRequest.Parameters["foo"].Should().Be("123foo");
+            _mockPipeline.LoginRequest.Parameters.AllKeys.ShouldContain("foo");
+            _mockPipeline.LoginRequest.Parameters["foo"].ShouldBe("123foo");
 
-            _mockPipeline.LoginRequest.RequestObjectValues.Count.Should().Be(11);
-            _mockPipeline.LoginRequest.RequestObjectValues.Should().ContainKey("foo");
-            _mockPipeline.LoginRequest.RequestObjectValues["foo"].Should().Be("123foo");
+            _mockPipeline.LoginRequest.RequestObjectValues.Count.ShouldBe(11);
+            _mockPipeline.LoginRequest.RequestObjectValues.ShouldContainKey("foo");
+            _mockPipeline.LoginRequest.RequestObjectValues["foo"].ShouldBe("123foo");
         }
 
         [Fact]
@@ -292,21 +293,21 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.LoginRequest.Should().NotBeNull();
-            _mockPipeline.LoginRequest.Client.ClientId.Should().Be(_client.ClientId);
-            _mockPipeline.LoginRequest.DisplayMode.Should().Be("popup");
-            _mockPipeline.LoginRequest.UiLocales.Should().Be("ui_locale_value");
-            _mockPipeline.LoginRequest.IdP.Should().Be("idp_value");
-            _mockPipeline.LoginRequest.Tenant.Should().Be("tenant_value");
-            _mockPipeline.LoginRequest.LoginHint.Should().Be("login_hint_value");
-            _mockPipeline.LoginRequest.AcrValues.Should().BeEquivalentTo(new string[] { "acr_2", "acr_1" });
+            _mockPipeline.LoginRequest.ShouldNotBeNull();
+            _mockPipeline.LoginRequest.Client.ClientId.ShouldBe(_client.ClientId);
+            _mockPipeline.LoginRequest.DisplayMode.ShouldBe("popup");
+            _mockPipeline.LoginRequest.UiLocales.ShouldBe("ui_locale_value");
+            _mockPipeline.LoginRequest.IdP.ShouldBe("idp_value");
+            _mockPipeline.LoginRequest.Tenant.ShouldBe("tenant_value");
+            _mockPipeline.LoginRequest.LoginHint.ShouldBe("login_hint_value");
+            _mockPipeline.LoginRequest.AcrValues.Order().ToArray().ShouldBeEquivalentTo(new string[] { "acr_1", "acr_2" });
 
-            _mockPipeline.LoginRequest.Parameters.AllKeys.Should().Contain("foo");
-            _mockPipeline.LoginRequest.Parameters["foo"].Should().Be("123foo");
+            _mockPipeline.LoginRequest.Parameters.AllKeys.ShouldContain("foo");
+            _mockPipeline.LoginRequest.Parameters["foo"].ShouldBe("123foo");
 
-            _mockPipeline.LoginRequest.RequestObjectValues.Count.Should().Be(11);
-            _mockPipeline.LoginRequest.RequestObjectValues.Should().ContainKey("foo");
-            _mockPipeline.LoginRequest.RequestObjectValues["foo"].Should().Be("123foo");
+            _mockPipeline.LoginRequest.RequestObjectValues.Count.ShouldBe(11);
+            _mockPipeline.LoginRequest.RequestObjectValues.ShouldContainKey("foo");
+            _mockPipeline.LoginRequest.RequestObjectValues["foo"].ShouldBe("123foo");
         }
 
         [Fact]
@@ -340,21 +341,21 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.LoginRequest.Should().NotBeNull();
-            _mockPipeline.LoginRequest.Client.ClientId.Should().Be(_client.ClientId);
-            _mockPipeline.LoginRequest.DisplayMode.Should().Be("popup");
-            _mockPipeline.LoginRequest.UiLocales.Should().Be("ui_locale_value");
-            _mockPipeline.LoginRequest.IdP.Should().Be("idp_value");
-            _mockPipeline.LoginRequest.Tenant.Should().Be("tenant_value");
-            _mockPipeline.LoginRequest.LoginHint.Should().Be("login_hint_value");
-            _mockPipeline.LoginRequest.AcrValues.Should().BeEquivalentTo(new string[] { "acr_2", "acr_1" });
+            _mockPipeline.LoginRequest.ShouldNotBeNull();
+            _mockPipeline.LoginRequest.Client.ClientId.ShouldBe(_client.ClientId);
+            _mockPipeline.LoginRequest.DisplayMode.ShouldBe("popup");
+            _mockPipeline.LoginRequest.UiLocales.ShouldBe("ui_locale_value");
+            _mockPipeline.LoginRequest.IdP.ShouldBe("idp_value");
+            _mockPipeline.LoginRequest.Tenant.ShouldBe("tenant_value");
+            _mockPipeline.LoginRequest.LoginHint.ShouldBe("login_hint_value");
+            _mockPipeline.LoginRequest.AcrValues.Order().ToArray().ShouldBeEquivalentTo(new string[] { "acr_1", "acr_2" });
 
-            _mockPipeline.LoginRequest.Parameters.AllKeys.Should().Contain("foo");
-            _mockPipeline.LoginRequest.Parameters["foo"].Should().Be("123foo");
+            _mockPipeline.LoginRequest.Parameters.AllKeys.ShouldContain("foo");
+            _mockPipeline.LoginRequest.Parameters["foo"].ShouldBe("123foo");
 
-            _mockPipeline.LoginRequest.RequestObjectValues.Count.Should().Be(11);
-            _mockPipeline.LoginRequest.RequestObjectValues.Should().ContainKey("foo");
-            _mockPipeline.LoginRequest.RequestObjectValues["foo"].Should().Be("123foo");
+            _mockPipeline.LoginRequest.RequestObjectValues.Count.ShouldBe(11);
+            _mockPipeline.LoginRequest.RequestObjectValues.ShouldContainKey("foo");
+            _mockPipeline.LoginRequest.RequestObjectValues["foo"].ShouldBe("123foo");
         }
         
         [Fact]
@@ -390,21 +391,21 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.LoginRequest.Should().NotBeNull();
-            _mockPipeline.LoginRequest.Client.ClientId.Should().Be(_client.ClientId);
-            _mockPipeline.LoginRequest.DisplayMode.Should().Be("popup");
-            _mockPipeline.LoginRequest.UiLocales.Should().Be("ui_locale_value");
-            _mockPipeline.LoginRequest.IdP.Should().Be("idp_value");
-            _mockPipeline.LoginRequest.Tenant.Should().Be("tenant_value");
-            _mockPipeline.LoginRequest.LoginHint.Should().Be("login_hint_value");
-            _mockPipeline.LoginRequest.AcrValues.Should().BeEquivalentTo(new string[] { "acr_2", "acr_1" });
+            _mockPipeline.LoginRequest.ShouldNotBeNull();
+            _mockPipeline.LoginRequest.Client.ClientId.ShouldBe(_client.ClientId);
+            _mockPipeline.LoginRequest.DisplayMode.ShouldBe("popup");
+            _mockPipeline.LoginRequest.UiLocales.ShouldBe("ui_locale_value");
+            _mockPipeline.LoginRequest.IdP.ShouldBe("idp_value");
+            _mockPipeline.LoginRequest.Tenant.ShouldBe("tenant_value");
+            _mockPipeline.LoginRequest.LoginHint.ShouldBe("login_hint_value");
+            _mockPipeline.LoginRequest.AcrValues.Order().ToArray().ShouldBeEquivalentTo(new string[] { "acr_1", "acr_2" });
 
-            _mockPipeline.LoginRequest.Parameters.AllKeys.Should().Contain("foo");
-            _mockPipeline.LoginRequest.Parameters["foo"].Should().Be("123foo");
+            _mockPipeline.LoginRequest.Parameters.AllKeys.ShouldContain("foo");
+            _mockPipeline.LoginRequest.Parameters["foo"].ShouldBe("123foo");
 
-            _mockPipeline.LoginRequest.RequestObjectValues.Count.Should().Be(11);
-            _mockPipeline.LoginRequest.RequestObjectValues.Should().ContainKey("foo");
-            _mockPipeline.LoginRequest.RequestObjectValues["foo"].Should().Be("123foo");
+            _mockPipeline.LoginRequest.RequestObjectValues.Count.ShouldBe(11);
+            _mockPipeline.LoginRequest.RequestObjectValues.ShouldContainKey("foo");
+            _mockPipeline.LoginRequest.RequestObjectValues["foo"].ShouldBe("123foo");
         }
         
         [Fact]
@@ -440,8 +441,8 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.ErrorMessage.Error.Should().Be("invalid_request_object");
-            _mockPipeline.LoginRequest.Should().BeNull();
+            _mockPipeline.ErrorMessage.Error.ShouldBe("invalid_request_object");
+            _mockPipeline.LoginRequest.ShouldBeNull();
         }
         
         [Fact]
@@ -484,9 +485,9 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.ErrorMessage.Error.Should().Be("invalid_request");
-            _mockPipeline.ErrorMessage.ErrorDescription.Should().Be("Parameter mismatch in JWT request");
-            _mockPipeline.LoginRequest.Should().BeNull();
+            _mockPipeline.ErrorMessage.Error.ShouldBe("invalid_request");
+            _mockPipeline.ErrorMessage.ErrorDescription.ShouldBe("Parameter mismatch in JWT request");
+            _mockPipeline.LoginRequest.ShouldBeNull();
         }
 
         [Fact]
@@ -528,24 +529,30 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.LoginRequest.Should().NotBeNull();
+            _mockPipeline.LoginRequest.ShouldNotBeNull();
 
-            _mockPipeline.LoginRequest.Parameters["someObj"].Should().NotBeNull();
+            _mockPipeline.LoginRequest.Parameters["someObj"].ShouldNotBeNull();
             var someObj2 = JsonConvert.DeserializeObject(_mockPipeline.LoginRequest.Parameters["someObj"], someObj.GetType());
-            someObj.Should().BeEquivalentTo(someObj2);
-            _mockPipeline.LoginRequest.Parameters["someArr"].Should().NotBeNull();
+            someObj.ShouldBeEquivalentTo(someObj2);
+            _mockPipeline.LoginRequest.Parameters["someArr"].ShouldNotBeNull();
             var someArr2 = JsonConvert.DeserializeObject<string[]>(_mockPipeline.LoginRequest.Parameters["someArr"]);
-            someArr2.Should().Contain(new[] { "a", "c", "b" });
-            someArr2.Length.Should().Be(3);
+            //someArr2.Should().Contain(new[] { "a", "c", "b" });
+            someArr2.ShouldContain("a");
+            someArr2.ShouldContain("c");
+            someArr2.ShouldContain("b");
+            someArr2.Length.ShouldBe(3);
 
-            _mockPipeline.LoginRequest.RequestObjectValues.Count.Should().Be(13);
-            _mockPipeline.LoginRequest.RequestObjectValues["someObj"].Should().NotBeNull();
+            _mockPipeline.LoginRequest.RequestObjectValues.Count.ShouldBe(13);
+            _mockPipeline.LoginRequest.RequestObjectValues["someObj"].ShouldNotBeNull();
             someObj2 = JsonConvert.DeserializeObject(_mockPipeline.LoginRequest.RequestObjectValues["someObj"], someObj.GetType());
-            someObj.Should().BeEquivalentTo(someObj2);
-            _mockPipeline.LoginRequest.RequestObjectValues["someArr"].Should().NotBeNull();
+            someObj.ShouldBeEquivalentTo(someObj2);
+            _mockPipeline.LoginRequest.RequestObjectValues["someArr"].ShouldNotBeNull();
             someArr2 = JsonConvert.DeserializeObject<string[]>(_mockPipeline.LoginRequest.Parameters["someArr"]);
-            someArr2.Should().Contain(new[] { "a", "c", "b" });
-            someArr2.Length.Should().Be(3);
+            //someArr2.Should().Contain(new[] { "a", "c", "b" });
+            someArr2.ShouldContain("a");
+            someArr2.ShouldContain("c");
+            someArr2.ShouldContain("b");
+            someArr2.Length.ShouldBe(3);
         }
 
         [Fact]
@@ -577,9 +584,9 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.ErrorMessage.Error.Should().Be("invalid_request");
-            _mockPipeline.ErrorMessage.ErrorDescription.Should().Be("Invalid client_id");
-            _mockPipeline.LoginRequest.Should().BeNull();
+            _mockPipeline.ErrorMessage.Error.ShouldBe("invalid_request");
+            _mockPipeline.ErrorMessage.ErrorDescription.ShouldBe("Invalid client_id");
+            _mockPipeline.LoginRequest.ShouldBeNull();
         }
         
         [Fact]
@@ -612,9 +619,9 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.ErrorMessage.Error.Should().Be("invalid_request_object");
-            _mockPipeline.ErrorMessage.ErrorDescription.Should().Be("Invalid JWT request");
-            _mockPipeline.LoginRequest.Should().BeNull();
+            _mockPipeline.ErrorMessage.Error.ShouldBe("invalid_request_object");
+            _mockPipeline.ErrorMessage.ErrorDescription.ShouldBe("Invalid JWT request");
+            _mockPipeline.LoginRequest.ShouldBeNull();
         }
 
         [Fact]
@@ -649,9 +656,9 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
 
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.ErrorMessage.Error.Should().Be("invalid_request_object");
-            _mockPipeline.ErrorMessage.ErrorDescription.Should().Be("Invalid JWT request");
-            _mockPipeline.LoginRequest.Should().BeNull();
+            _mockPipeline.ErrorMessage.Error.ShouldBe("invalid_request_object");
+            _mockPipeline.ErrorMessage.ErrorDescription.ShouldBe("Invalid JWT request");
+            _mockPipeline.LoginRequest.ShouldBeNull();
         }
 
         [Fact]
@@ -686,9 +693,9 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
 
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.ErrorMessage.Error.Should().Be("invalid_request_object");
-            _mockPipeline.ErrorMessage.ErrorDescription.Should().Be("Invalid JWT request");
-            _mockPipeline.LoginRequest.Should().BeNull();
+            _mockPipeline.ErrorMessage.Error.ShouldBe("invalid_request_object");
+            _mockPipeline.ErrorMessage.ErrorDescription.ShouldBe("Invalid JWT request");
+            _mockPipeline.LoginRequest.ShouldBeNull();
         }
 
         [Fact]
@@ -723,9 +730,9 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
 
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.ErrorMessage.Error.Should().Be("invalid_request_object");
-            _mockPipeline.ErrorMessage.ErrorDescription.Should().Be("Invalid JWT request");
-            _mockPipeline.LoginRequest.Should().BeNull();
+            _mockPipeline.ErrorMessage.Error.ShouldBe("invalid_request_object");
+            _mockPipeline.ErrorMessage.ErrorDescription.ShouldBe("Invalid JWT request");
+            _mockPipeline.LoginRequest.ShouldBeNull();
         }
 
         [Fact]
@@ -760,9 +767,9 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
 
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.ErrorMessage.Error.Should().Be("invalid_request_object");
-            _mockPipeline.ErrorMessage.ErrorDescription.Should().Be("Invalid JWT request");
-            _mockPipeline.LoginRequest.Should().BeNull();
+            _mockPipeline.ErrorMessage.Error.ShouldBe("invalid_request_object");
+            _mockPipeline.ErrorMessage.ErrorDescription.ShouldBe("Invalid JWT request");
+            _mockPipeline.LoginRequest.ShouldBeNull();
         }
 
         [Fact]
@@ -796,9 +803,9 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
 
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.ErrorMessage.Error.Should().Be("invalid_request");
-            _mockPipeline.ErrorMessage.ErrorDescription.Should().Be("Invalid JWT request");
-            _mockPipeline.LoginRequest.Should().BeNull();
+            _mockPipeline.ErrorMessage.Error.ShouldBe("invalid_request");
+            _mockPipeline.ErrorMessage.ErrorDescription.ShouldBe("Invalid JWT request");
+            _mockPipeline.LoginRequest.ShouldBeNull();
         }
 
         [Fact]
@@ -833,9 +840,9 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
 
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.ErrorMessage.Error.Should().Be("invalid_request");
-            _mockPipeline.ErrorMessage.ErrorDescription.Should().Be("Invalid JWT request");
-            _mockPipeline.LoginRequest.Should().BeNull();
+            _mockPipeline.ErrorMessage.Error.ShouldBe("invalid_request");
+            _mockPipeline.ErrorMessage.ErrorDescription.ShouldBe("Invalid JWT request");
+            _mockPipeline.LoginRequest.ShouldBeNull();
         }
         
         [Fact]
@@ -863,7 +870,7 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
             });
             _mockPipeline.JwtRequestMessageHandler.OnInvoke = req =>
             {
-                req.RequestUri.Should().Be(new Uri("http://client_jwt"));
+                req.RequestUri.ShouldBe(new Uri("http://client_jwt"));
                 return Task.CompletedTask;
             };
             _mockPipeline.JwtRequestMessageHandler.Response.Content = new StringContent(requestJwt);
@@ -877,9 +884,9 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                     request_uri = "http://client_jwt"
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
-            _mockPipeline.ErrorWasCalled.Should().BeTrue();
+            _mockPipeline.ErrorWasCalled.ShouldBeTrue();
 
-            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.Should().BeFalse();
+            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.ShouldBeFalse();
         }
 
         [Fact]
@@ -907,7 +914,7 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
             });
             _mockPipeline.JwtRequestMessageHandler.OnInvoke = req =>
             {
-                req.RequestUri.Should().Be(new Uri("http://client_jwt"));
+                req.RequestUri.ShouldBe(new Uri("http://client_jwt"));
                 return Task.CompletedTask;
             };
             _mockPipeline.JwtRequestMessageHandler.Response.Content = new StringContent(requestJwt);
@@ -922,18 +929,18 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.LoginRequest.Should().NotBeNull();
-            _mockPipeline.LoginRequest.Client.ClientId.Should().Be(_client.ClientId);
-            _mockPipeline.LoginRequest.DisplayMode.Should().Be("popup");
-            _mockPipeline.LoginRequest.UiLocales.Should().Be("ui_locale_value");
-            _mockPipeline.LoginRequest.IdP.Should().Be("idp_value");
-            _mockPipeline.LoginRequest.Tenant.Should().Be("tenant_value");
-            _mockPipeline.LoginRequest.LoginHint.Should().Be("login_hint_value");
-            _mockPipeline.LoginRequest.AcrValues.Should().BeEquivalentTo(new string[] { "acr_2", "acr_1" });
-            _mockPipeline.LoginRequest.Parameters.AllKeys.Should().Contain("foo");
-            _mockPipeline.LoginRequest.Parameters["foo"].Should().Be("123foo");
+            _mockPipeline.LoginRequest.ShouldNotBeNull();
+            _mockPipeline.LoginRequest.Client.ClientId.ShouldBe(_client.ClientId);
+            _mockPipeline.LoginRequest.DisplayMode.ShouldBe("popup");
+            _mockPipeline.LoginRequest.UiLocales.ShouldBe("ui_locale_value");
+            _mockPipeline.LoginRequest.IdP.ShouldBe("idp_value");
+            _mockPipeline.LoginRequest.Tenant.ShouldBe("tenant_value");
+            _mockPipeline.LoginRequest.LoginHint.ShouldBe("login_hint_value");
+            _mockPipeline.LoginRequest.AcrValues.Order().ToArray().ShouldBeEquivalentTo(new string[] { "acr_1", "acr_2" });
+            _mockPipeline.LoginRequest.Parameters.AllKeys.ShouldContain("foo");
+            _mockPipeline.LoginRequest.Parameters["foo"].ShouldBe("123foo");
 
-            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.Should().BeTrue();
+            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.ShouldBeTrue();
         }
         
         [Fact]
@@ -962,7 +969,7 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
             }, setJwtTyp: true);
             _mockPipeline.JwtRequestMessageHandler.OnInvoke = req =>
             {
-                req.RequestUri.Should().Be(new Uri("http://client_jwt"));
+                req.RequestUri.ShouldBe(new Uri("http://client_jwt"));
                 return Task.CompletedTask;
             };
             _mockPipeline.JwtRequestMessageHandler.Response.Content = new StringContent(requestJwt);
@@ -978,18 +985,18 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.LoginRequest.Should().NotBeNull();
-            _mockPipeline.LoginRequest.Client.ClientId.Should().Be(_client.ClientId);
-            _mockPipeline.LoginRequest.DisplayMode.Should().Be("popup");
-            _mockPipeline.LoginRequest.UiLocales.Should().Be("ui_locale_value");
-            _mockPipeline.LoginRequest.IdP.Should().Be("idp_value");
-            _mockPipeline.LoginRequest.Tenant.Should().Be("tenant_value");
-            _mockPipeline.LoginRequest.LoginHint.Should().Be("login_hint_value");
-            _mockPipeline.LoginRequest.AcrValues.Should().BeEquivalentTo(new string[] { "acr_2", "acr_1" });
-            _mockPipeline.LoginRequest.Parameters.AllKeys.Should().Contain("foo");
-            _mockPipeline.LoginRequest.Parameters["foo"].Should().Be("123foo");
+            _mockPipeline.LoginRequest.ShouldNotBeNull();
+            _mockPipeline.LoginRequest.Client.ClientId.ShouldBe(_client.ClientId);
+            _mockPipeline.LoginRequest.DisplayMode.ShouldBe("popup");
+            _mockPipeline.LoginRequest.UiLocales.ShouldBe("ui_locale_value");
+            _mockPipeline.LoginRequest.IdP.ShouldBe("idp_value");
+            _mockPipeline.LoginRequest.Tenant.ShouldBe("tenant_value");
+            _mockPipeline.LoginRequest.LoginHint.ShouldBe("login_hint_value");
+            _mockPipeline.LoginRequest.AcrValues.Order().ToArray().ShouldBeEquivalentTo(new string[] { "acr_1", "acr_2" });
+            _mockPipeline.LoginRequest.Parameters.AllKeys.ShouldContain("foo");
+            _mockPipeline.LoginRequest.Parameters["foo"].ShouldBe("123foo");
 
-            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.Should().BeTrue();
+            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.ShouldBeTrue();
         }
         
         [Fact]
@@ -1018,7 +1025,7 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
             }, setJwtTyp: true);
             _mockPipeline.JwtRequestMessageHandler.OnInvoke = req =>
             {
-                req.RequestUri.Should().Be(new Uri("http://client_jwt"));
+                req.RequestUri.ShouldBe(new Uri("http://client_jwt"));
                 return Task.CompletedTask;
             };
             _mockPipeline.JwtRequestMessageHandler.Response.Content = new StringContent(requestJwt);
@@ -1033,9 +1040,9 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.ErrorMessage.Error.Should().Be("invalid_request_uri");
-            _mockPipeline.LoginRequest.Should().BeNull();
-            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.Should().BeTrue();
+            _mockPipeline.ErrorMessage.Error.ShouldBe("invalid_request_uri");
+            _mockPipeline.LoginRequest.ShouldBeNull();
+            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.ShouldBeTrue();
         }
         
         [Fact]
@@ -1055,10 +1062,10 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.ErrorWasCalled.Should().BeTrue();
-            _mockPipeline.LoginRequest.Should().BeNull();
+            _mockPipeline.ErrorWasCalled.ShouldBeTrue();
+            _mockPipeline.LoginRequest.ShouldBeNull();
 
-            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.Should().BeTrue();
+            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.ShouldBeTrue();
         }
 
         [Fact]
@@ -1078,10 +1085,10 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.ErrorWasCalled.Should().BeTrue();
-            _mockPipeline.LoginRequest.Should().BeNull();
+            _mockPipeline.ErrorWasCalled.ShouldBeTrue();
+            _mockPipeline.LoginRequest.ShouldBeNull();
 
-            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.Should().BeTrue();
+            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.ShouldBeTrue();
         }
 
         [Fact]
@@ -1098,10 +1105,10 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                     request_uri = "http://" + new string('x', 512)
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
-            _mockPipeline.ErrorWasCalled.Should().BeTrue();
-            _mockPipeline.LoginRequest.Should().BeNull();
+            _mockPipeline.ErrorWasCalled.ShouldBeTrue();
+            _mockPipeline.LoginRequest.ShouldBeNull();
 
-            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.Should().BeFalse();
+            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.ShouldBeFalse();
         }
 
         [Fact]
@@ -1139,10 +1146,10 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
                     request_uri = "http://client_jwt"
                 });
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
-            _mockPipeline.ErrorWasCalled.Should().BeTrue();
-            _mockPipeline.LoginRequest.Should().BeNull();
+            _mockPipeline.ErrorWasCalled.ShouldBeTrue();
+            _mockPipeline.LoginRequest.ShouldBeNull();
 
-            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.Should().BeFalse();
+            _mockPipeline.JwtRequestMessageHandler.InvokeWasCalled.ShouldBeFalse();
         }
     }
 }

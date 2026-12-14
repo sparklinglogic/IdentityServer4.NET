@@ -5,7 +5,7 @@
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using Duende.IdentityModel.Client;
 using IdentityServer.IntegrationTests.Clients.Setup;
 using Microsoft.AspNetCore.Hosting;
@@ -63,7 +63,7 @@ namespace IdentityServer.IntegrationTests.Clients
             });
 
             var fields = GetFields(response);
-            fields.Should().Contain("custom", "custom");
+            fields.ShouldContainKeyAndValue("custom", "custom");
         }
 
         [Fact]
@@ -82,7 +82,7 @@ namespace IdentityServer.IntegrationTests.Clients
             });
 
             var fields = GetFields(response);
-            fields.Should().Contain("custom", "custom");
+            fields.ShouldContainKeyAndValue("custom", "custom");
         }
 
         [Fact]
@@ -110,7 +110,7 @@ namespace IdentityServer.IntegrationTests.Clients
             });
 
             var fields = GetFields(response);
-            fields.Should().Contain("custom", "custom");
+            fields.ShouldContainKeyAndValue("custom", "custom");
         }
 
         [Fact]
@@ -132,7 +132,7 @@ namespace IdentityServer.IntegrationTests.Clients
             });
 
             var fields = GetFields(response);
-            fields.Should().Contain("custom", "custom");
+            fields.ShouldContainKeyAndValue("custom", "custom");
         }
 
         private Dictionary<string, object> GetFields(TokenResponse response)

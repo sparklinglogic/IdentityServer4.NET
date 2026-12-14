@@ -4,7 +4,7 @@
 
 using System;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer.UnitTests.Common;
 using IdentityServer.UnitTests.Validation.Setup;
 using IdentityServer4;
@@ -44,7 +44,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var result = await validator.ValidateAsync(client.ClientSecrets, secret);
 
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
         }
 
         [Fact]
@@ -64,7 +64,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
             };
 
             Func<Task> act = async () => await validator.ValidateAsync(client.ClientSecrets, secret);
-            await act.Should().ThrowAsync<InvalidOperationException>();
+            await act.ShouldThrowAsync<InvalidOperationException>();
         }
 
         [Fact]
@@ -85,7 +85,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var result = await validator.ValidateAsync(client.ClientSecrets, secret);
 
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
         }
 
         [Fact]
@@ -106,7 +106,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var result = await validator.ValidateAsync(client.ClientSecrets, secret);
 
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
 
         ///////////////////
@@ -131,7 +131,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var result = await validator.ValidateAsync(client.ClientSecrets, secret);
 
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
         }
 
         [Fact]
@@ -151,7 +151,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
             };
 
             Func<Task> act = async () => await validator.ValidateAsync(client.ClientSecrets, secret);
-            await act.Should().ThrowAsync<InvalidOperationException>();
+            await act.ShouldThrowAsync<InvalidOperationException>();
         }
 
         [Fact]
@@ -172,7 +172,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var result = await validator.ValidateAsync(client.ClientSecrets, secret);
 
-            result.Success.Should().BeFalse();
+            result.Success.ShouldBeFalse();
         }
 
         [Fact]
@@ -193,7 +193,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
 
             var result = await validator.ValidateAsync(client.ClientSecrets, secret);
 
-            result.Success.Should().BeTrue();
+            result.Success.ShouldBeTrue();
         }
     }
 }

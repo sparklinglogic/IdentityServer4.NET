@@ -50,8 +50,16 @@ namespace build
 
             Target(Targets.Test, dependsOn: [Targets.Build], () =>
             {
+				var testProjects = Directory.GetFiles(".", "*Tests.csproj", SearchOption.AllDirectories);
+
+				if (!testProjects.Any())
+				{
+					Console.WriteLine("No tests found — skipping test target.");
+					return;
+				}
                 Run("dotnet", $"test -c Release --no-build", echoPrefix: Prefix);
-            });
+            }
+			);
 
             Target(Targets.CleanPackOutput, () =>
             {

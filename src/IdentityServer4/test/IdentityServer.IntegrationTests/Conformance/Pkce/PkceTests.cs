@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using Duende.IdentityModel;
 using Duende.IdentityModel.Client;
 using IdentityServer.IntegrationTests.Common;
@@ -185,8 +185,8 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 codeChallenge: code_challenge,
                 codeChallengeMethod: OidcConstants.CodeChallengeMethods.Plain);
 
-            _pipeline.ErrorWasCalled.Should().BeTrue();
-            _pipeline.ErrorMessage.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            _pipeline.ErrorWasCalled.ShouldBeTrue();
+            _pipeline.ErrorMessage.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Theory]
@@ -207,7 +207,7 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 codeChallenge: code_challenge,
                 codeChallengeMethod: OidcConstants.CodeChallengeMethods.Plain);
 
-            authorizeResponse.IsError.Should().BeFalse();
+            authorizeResponse.IsError.ShouldBeFalse();
 
             var code = authorizeResponse.Code;
 
@@ -222,11 +222,11 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 CodeVerifier = code_verifier
             });
 
-            tokenResponse.IsError.Should().BeFalse();
-            tokenResponse.TokenType.Should().Be("Bearer");
-            tokenResponse.AccessToken.Should().NotBeNull();
-            tokenResponse.IdentityToken.Should().NotBeNull();
-            tokenResponse.ExpiresIn.Should().BeGreaterThan(0);
+            tokenResponse.IsError.ShouldBeFalse();
+            tokenResponse.TokenType.ShouldBe("Bearer");
+            tokenResponse.AccessToken.ShouldNotBeNull();
+            tokenResponse.IdentityToken.ShouldNotBeNull();
+            tokenResponse.ExpiresIn.ShouldBeGreaterThan(0);
         }
 
         [Theory]
@@ -247,7 +247,7 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 codeChallenge: code_challenge,
                 codeChallengeMethod: OidcConstants.CodeChallengeMethods.Sha256);
 
-            authorizeResponse.IsError.Should().BeFalse();
+            authorizeResponse.IsError.ShouldBeFalse();
 
             var code = authorizeResponse.Code;
 
@@ -262,11 +262,11 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 CodeVerifier = code_verifier
             });
 
-            tokenResponse.IsError.Should().BeFalse();
-            tokenResponse.TokenType.Should().Be("Bearer");
-            tokenResponse.AccessToken.Should().NotBeNull();
-            tokenResponse.IdentityToken.Should().NotBeNull();
-            tokenResponse.ExpiresIn.Should().BeGreaterThan(0);
+            tokenResponse.IsError.ShouldBeFalse();
+            tokenResponse.TokenType.ShouldBe("Bearer");
+            tokenResponse.AccessToken.ShouldNotBeNull();
+            tokenResponse.IdentityToken.ShouldNotBeNull();
+            tokenResponse.ExpiresIn.ShouldBeGreaterThan(0);
         }
 
         [Theory]
@@ -284,7 +284,7 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 redirect_uri,
                 nonce: nonce);
 
-            authorizeResponse.Should().BeNull();
+            authorizeResponse.ShouldBeNull();
         }
         
         [Fact]
@@ -300,7 +300,7 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 redirect_uri,
                 nonce: nonce);
 
-            authorizeResponse.IsError.Should().BeFalse();
+            authorizeResponse.IsError.ShouldBeFalse();
 
             var code = authorizeResponse.Code;
 
@@ -315,7 +315,7 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 CodeVerifier = code_verifier
             });
 
-            tokenResponse.IsError.Should().BeTrue();
+            tokenResponse.IsError.ShouldBeTrue();
         }
 
         [Theory]
@@ -337,8 +337,8 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 nonce: nonce,
                 codeChallenge:"a");
 
-            _pipeline.ErrorWasCalled.Should().BeTrue();
-            _pipeline.ErrorMessage.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            _pipeline.ErrorWasCalled.ShouldBeTrue();
+            _pipeline.ErrorMessage.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Theory]
@@ -361,8 +361,8 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 codeChallenge: new string('a', _pipeline.Options.InputLengthRestrictions.CodeChallengeMaxLength + 1)
             );
 
-            _pipeline.ErrorWasCalled.Should().BeTrue();
-            _pipeline.ErrorMessage.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
+            _pipeline.ErrorWasCalled.ShouldBeTrue();
+            _pipeline.ErrorMessage.Error.ShouldBe(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
 
         [Theory]
@@ -386,7 +386,7 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 codeChallengeMethod: "unknown_code_challenge_method"
             );
 
-            authorizeResponse.Should().BeNull();
+            authorizeResponse.ShouldBeNull();
         }
 
         [Theory]
@@ -407,7 +407,7 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 codeChallenge: code_challenge,
                 codeChallengeMethod: OidcConstants.CodeChallengeMethods.Plain);
 
-            authorizeResponse.IsError.Should().BeFalse();
+            authorizeResponse.IsError.ShouldBeFalse();
 
             var code = authorizeResponse.Code;
 
@@ -421,8 +421,8 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 RedirectUri = redirect_uri,
             });
 
-            tokenResponse.IsError.Should().BeTrue();
-            tokenResponse.Error.Should().Be(OidcConstants.TokenErrors.InvalidGrant);
+            tokenResponse.IsError.ShouldBeTrue();
+            tokenResponse.Error.ShouldBe(OidcConstants.TokenErrors.InvalidGrant);
         }
 
         [Theory]
@@ -443,7 +443,7 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 codeChallenge: code_challenge,
                 codeChallengeMethod: OidcConstants.CodeChallengeMethods.Plain);
 
-            authorizeResponse.IsError.Should().BeFalse();
+            authorizeResponse.IsError.ShouldBeFalse();
 
             var code = authorizeResponse.Code;
 
@@ -458,8 +458,8 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 CodeVerifier = "a"
             });
 
-            tokenResponse.IsError.Should().BeTrue();
-            tokenResponse.Error.Should().Be(OidcConstants.TokenErrors.InvalidGrant);
+            tokenResponse.IsError.ShouldBeTrue();
+            tokenResponse.Error.ShouldBe(OidcConstants.TokenErrors.InvalidGrant);
         }
 
         [Theory]
@@ -480,7 +480,7 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 codeChallenge: code_challenge,
                 codeChallengeMethod: OidcConstants.CodeChallengeMethods.Plain);
 
-            authorizeResponse.IsError.Should().BeFalse();
+            authorizeResponse.IsError.ShouldBeFalse();
 
             var code = authorizeResponse.Code;
 
@@ -495,8 +495,8 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 CodeVerifier = new string('a', _pipeline.Options.InputLengthRestrictions.CodeVerifierMaxLength + 1)
             });
 
-            tokenResponse.IsError.Should().BeTrue();
-            tokenResponse.Error.Should().Be(OidcConstants.TokenErrors.InvalidGrant);
+            tokenResponse.IsError.ShouldBeTrue();
+            tokenResponse.Error.ShouldBe(OidcConstants.TokenErrors.InvalidGrant);
         }
 
         [Theory]
@@ -517,7 +517,7 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 codeChallenge: code_challenge,
                 codeChallengeMethod: OidcConstants.CodeChallengeMethods.Plain);
 
-            authorizeResponse.IsError.Should().BeFalse();
+            authorizeResponse.IsError.ShouldBeFalse();
 
             var code = authorizeResponse.Code;
 
@@ -532,8 +532,8 @@ namespace IdentityServer.IntegrationTests.Conformance.Pkce
                 CodeVerifier = "mismatched_code_verifier"
             });
 
-            tokenResponse.IsError.Should().BeTrue();
-            tokenResponse.Error.Should().Be(OidcConstants.TokenErrors.InvalidGrant);
+            tokenResponse.IsError.ShouldBeTrue();
+            tokenResponse.Error.ShouldBe(OidcConstants.TokenErrors.InvalidGrant);
         }
 
         private static string Sha256OfCodeVerifier(string codeVerifier)

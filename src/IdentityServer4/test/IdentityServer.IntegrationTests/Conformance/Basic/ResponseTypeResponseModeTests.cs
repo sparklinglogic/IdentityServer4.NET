@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Net;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer.IntegrationTests.Common;
 using IdentityServer4.Models;
 using IdentityServer4.Test;
@@ -72,7 +72,7 @@ namespace IdentityServer.IntegrationTests.Conformance.Basic
             await _mockPipeline.LoginAsync("bob");
 
             var metadata = await _mockPipeline.BackChannelClient.GetAsync(IdentityServerPipeline.DiscoveryEndpoint);
-            metadata.StatusCode.Should().Be(HttpStatusCode.OK);
+            metadata.StatusCode.ShouldBe(HttpStatusCode.OK);
 
             var state = Guid.NewGuid().ToString();
             var nonce = Guid.NewGuid().ToString();
@@ -85,12 +85,12 @@ namespace IdentityServer.IntegrationTests.Conformance.Basic
                            state: state,
                            nonce: nonce);
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
-            response.StatusCode.Should().Be(HttpStatusCode.Found);
+            response.StatusCode.ShouldBe(HttpStatusCode.Found);
 
             var authorization = new Duende.IdentityModel.Client.AuthorizeResponse(response.Headers.Location.ToString());
-            authorization.IsError.Should().BeFalse();
-            authorization.Code.Should().NotBeNull();
-            authorization.State.Should().Be(state);
+            authorization.IsError.ShouldBeFalse();
+            authorization.Code.ShouldNotBeNull();
+            authorization.State.ShouldBe(state);
         }
 
         // this might not be in sync with the actual conformance tests
@@ -113,7 +113,7 @@ namespace IdentityServer.IntegrationTests.Conformance.Basic
                     redirectUri: "https://code_client/callback",
                     state: state,
                     nonce: nonce);
-            t.Should().Throw<ArgumentException>().WithParameterName("response_type");
+            t.ShouldThrow<ArgumentException>().ParamName.ShouldBe("response_type");
 
             var url = _mockPipeline.CreateAuthorizeUrl(
                 clientId: "code_client",
@@ -126,7 +126,7 @@ namespace IdentityServer.IntegrationTests.Conformance.Basic
             _mockPipeline.BrowserClient.AllowAutoRedirect = true;
             var response = await _mockPipeline.BrowserClient.GetAsync(url);
 
-            _mockPipeline.ErrorMessage.Error.Should().Be("unsupported_response_type");
+            _mockPipeline.ErrorMessage.Error.ShouldBe("unsupported_response_type");
         }
     }
 }

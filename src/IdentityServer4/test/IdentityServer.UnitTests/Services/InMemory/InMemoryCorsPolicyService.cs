@@ -4,7 +4,7 @@
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer.UnitTests.Common;
 using IdentityServer4.Models;
 using IdentityServer4.Services;
@@ -36,7 +36,7 @@ namespace IdentityServer.UnitTests.Services.InMemory
                 }
             });
 
-            (await _subject.IsOriginAllowedAsync("http://foo")).Should().BeTrue();
+            (await _subject.IsOriginAllowedAsync("http://foo")).ShouldBeTrue();
         }
 
         [Theory]
@@ -53,7 +53,7 @@ namespace IdentityServer.UnitTests.Services.InMemory
                     clientOrigin
                 }
             });
-            (await _subject.IsOriginAllowedAsync("http://bar")).Should().Be(false);
+            (await _subject.IsOriginAllowedAsync("http://bar")).ShouldBe(false);
         }
 
         [Fact]
@@ -69,7 +69,7 @@ namespace IdentityServer.UnitTests.Services.InMemory
                     "http://baz"
                 }
             });
-            (await _subject.IsOriginAllowedAsync("http://bar")).Should().Be(true);
+            (await _subject.IsOriginAllowedAsync("http://bar")).ShouldBe(true);
         }
 
         [Fact]
@@ -85,7 +85,7 @@ namespace IdentityServer.UnitTests.Services.InMemory
                     "http://baz"
                 }
             });
-            (await _subject.IsOriginAllowedAsync("http://quux")).Should().Be(false);
+            (await _subject.IsOriginAllowedAsync("http://quux")).ShouldBe(false);
         }
 
         [Fact]
@@ -108,7 +108,7 @@ namespace IdentityServer.UnitTests.Services.InMemory
                     }
                 }
             });
-            (await _subject.IsOriginAllowedAsync("http://foo")).Should().BeTrue();
+            (await _subject.IsOriginAllowedAsync("http://foo")).ShouldBeTrue();
         }
 
         [Fact]
@@ -133,7 +133,7 @@ namespace IdentityServer.UnitTests.Services.InMemory
                     }
                 }
             });
-            (await _subject.IsOriginAllowedAsync("http://bar")).Should().BeTrue();
+            (await _subject.IsOriginAllowedAsync("http://bar")).ShouldBeTrue();
         }
     }
 }

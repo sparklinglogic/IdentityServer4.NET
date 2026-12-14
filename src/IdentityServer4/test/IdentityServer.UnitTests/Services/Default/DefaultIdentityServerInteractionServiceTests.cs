@@ -5,7 +5,7 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using FluentAssertions;
+using Shouldly;
 using IdentityServer.UnitTests.Common;
 using IdentityServer4;
 using IdentityServer4.Configuration;
@@ -61,7 +61,7 @@ namespace IdentityServer.UnitTests.Services.Default
 
             var context = await _subject.GetLogoutContextAsync("id");
 
-            context.SignOutIFrameUrl.Should().BeNull();
+            context.SignOutIFrameUrl.ShouldBeNull();
         }
 
         [Fact]
@@ -73,7 +73,7 @@ namespace IdentityServer.UnitTests.Services.Default
 
             var context = await _subject.GetLogoutContextAsync(null);
 
-            context.SignOutIFrameUrl.Should().NotBeNull();
+            context.SignOutIFrameUrl.ShouldNotBeNull();
         }
 
         [Fact]
@@ -84,7 +84,7 @@ namespace IdentityServer.UnitTests.Services.Default
 
             var context = await _subject.GetLogoutContextAsync("id");
 
-            context.SignOutIFrameUrl.Should().BeNull();
+            context.SignOutIFrameUrl.ShouldBeNull();
         }
 
         [Fact]
@@ -92,8 +92,8 @@ namespace IdentityServer.UnitTests.Services.Default
         {
             var context = await _subject.CreateLogoutContextAsync();
 
-            context.Should().BeNull();
-            _mockLogoutMessageStore.Messages.Should().BeEmpty();
+            context.ShouldBeNull();
+            _mockLogoutMessageStore.Messages.ShouldBeEmpty();
         }
 
         [Fact]
@@ -105,8 +105,8 @@ namespace IdentityServer.UnitTests.Services.Default
 
             var context = await _subject.CreateLogoutContextAsync();
 
-            context.Should().NotBeNull();
-            _mockLogoutMessageStore.Messages.Should().NotBeEmpty();
+            context.ShouldNotBeNull();
+            _mockLogoutMessageStore.Messages.ShouldNotBeEmpty();
         }
 
         [Fact]
@@ -117,8 +117,7 @@ namespace IdentityServer.UnitTests.Services.Default
                 new ConsentResponse() { ScopesValuesConsented = new[] { "openid" } }, 
                 null);
 
-            await act.Should().ThrowAsync<ArgumentNullException>()
-                .WithMessage("*subject*");
+            (await act.ShouldThrowAsync<ArgumentNullException>()).Message.ShouldMatch(".*subject*");
         }
 
         [Fact]
@@ -143,9 +142,9 @@ namespace IdentityServer.UnitTests.Services.Default
             };
             await _subject.GrantConsentAsync(req, new ConsentResponse(), null);
 
-            _mockConsentStore.Messages.Should().NotBeEmpty();
+            _mockConsentStore.Messages.ShouldNotBeEmpty();
             var consentRequest = new ConsentRequest(req, "bob");
-            _mockConsentStore.Messages.First().Key.Should().Be(consentRequest.Id);
+            _mockConsentStore.Messages.First().Key.ShouldBe(consentRequest.Id);
         }
     }
 }

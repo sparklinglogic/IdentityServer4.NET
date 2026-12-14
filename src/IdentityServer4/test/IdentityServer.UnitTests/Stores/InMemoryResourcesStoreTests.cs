@@ -1,9 +1,9 @@
-﻿using IdentityServer4.Models;
+using IdentityServer4.Models;
 using IdentityServer4.Stores;
 using System;
 using System.Collections.Generic;
 using Xunit;
-using FluentAssertions;
+using Shouldly;
 
 namespace IdentityServer.UnitTests.Stores
 {
@@ -34,13 +34,13 @@ namespace IdentityServer.UnitTests.Stores
             };
 
             Action act = () => new InMemoryResourcesStore(identityResources, null, null);
-            act.Should().Throw<ArgumentException>();
+            act.ShouldThrow<ArgumentException>();
 
             act = () => new InMemoryResourcesStore(null, apiResources, null);
-            act.Should().Throw<ArgumentException>();
+            act.ShouldThrow<ArgumentException>();
             
             act = () => new InMemoryResourcesStore(null, null, scopes);
-            act.Should().Throw<ArgumentException>();
+            act.ShouldThrow<ArgumentException>();
         }
 
         [Fact]
